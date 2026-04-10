@@ -4,9 +4,9 @@ import useSectionDividers from '../hooks/useSectionDividers'
 import useImageFade from '../hooks/useImageFade'
 
 const IMAGE_SETS = [
-  ['/images/about/about-us-modern-home.jpg', '/images/about/our-philosophy-interior.jpg', '/images/about/our-style-architecture.jpg'],
-  ['/images/about/our-philosophy-interior.jpg', '/images/about/our-style-architecture.jpg', '/images/about/about-hero-section.jpg'],
-  ['/images/about/our-style-architecture.jpg', '/images/about/about-us-modern-home.jpg', '/images/about/our-philosophy-interior.jpg'],
+  ['/images/about/about-us-modern-home.webp', '/images/about/our-philosophy-interior.webp', '/images/about/our-style-architecture.webp'],
+  ['/images/about/our-philosophy-interior.webp', '/images/about/our-style-architecture.webp', '/images/about/about-hero-section.webp'],
+  ['/images/about/our-style-architecture.webp', '/images/about/about-us-modern-home.webp', '/images/about/our-philosophy-interior.webp'],
 ]
 
 const PRINCIPLES = [
@@ -19,14 +19,14 @@ const PRINCIPLES = [
 ]
 
 const TEAM = [
-  { name: 'Craig Harrison', role: 'Principal Architect', img: 'craig-harrison-portrait.jpg' },
-  { name: 'Clara Osei', role: 'Associate, Residential', img: 'clara-osei-portrait.jpg' },
-  { name: 'James Whitmore', role: 'Associate, Commercial', img: 'james-whitmore-portrait.jpg' },
-  { name: 'Priya Mehta', role: 'Senior Architect', img: 'priya-mehta-portrait.jpg' },
-  { name: 'Tom Llewellyn', role: 'Architect', img: 'tom-llewellyn-portrait.jpg' },
-  { name: 'Sophie Chen', role: 'Interior Designer', img: 'sophie-chen-portrait.jpg' },
-  { name: 'Daniel Brooks', role: 'Project Manager', img: 'daniel-brooks-portrait.jpg' },
-  { name: 'Emma Hartley', role: 'Studio Coordinator', img: 'emma-hartley-portrait.jpg' },
+  { name: 'Craig Harrison', role: 'Principal Architect', img: 'craig-harrison-portrait.webp' },
+  { name: 'Clara Osei', role: 'Associate, Residential', img: 'clara-osei-portrait.webp' },
+  { name: 'James Whitmore', role: 'Associate, Commercial', img: 'james-whitmore-portrait.webp' },
+  { name: 'Priya Mehta', role: 'Senior Architect', img: 'priya-mehta-portrait.webp' },
+  { name: 'Tom Llewellyn', role: 'Architect', img: 'tom-llewellyn-portrait.webp' },
+  { name: 'Sophie Chen', role: 'Interior Designer', img: 'sophie-chen-portrait.webp' },
+  { name: 'Daniel Brooks', role: 'Project Manager', img: 'daniel-brooks-portrait.webp' },
+  { name: 'Emma Hartley', role: 'Studio Coordinator', img: 'emma-hartley-portrait.webp' },
 ]
 
 export default function About() {
@@ -101,7 +101,7 @@ export default function About() {
       {/* ─── HERO ─── */}
       <section className="abt-hero">
         <div className="abt-hero__bg">
-          <img src="/images/about/about-hero-section.jpg" alt="Architecture studio" loading="eager" />
+          <img src="/images/about/about-hero-section.webp" alt="Architecture studio" loading="eager" />
         </div>
         <div className="abt-hero__overlay"></div>
         <div className="abt-hero__content">
@@ -169,7 +169,7 @@ export default function About() {
         <SectionDivider />
         <div className="abt-founders__inner">
           <div className="abt-founders__img anim-left">
-            <img src="/images/about/craig-harrison-founder.jpg" alt="Craig Harrison — Founder" loading="lazy" />
+            <img src="/images/about/craig-harrison-founder.webp" alt="Craig Harrison — Founder" loading="lazy" />
           </div>
           <div className="abt-founders__textbox">
             <h2 className="abt-founders__title anim-up">Meet the Founders</h2>

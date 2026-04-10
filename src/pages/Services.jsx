@@ -11,28 +11,28 @@ const SERVICE_ROWS = [
     num: '01', layout: 'tl', title: 'Residential Architecture',
     desc: 'New homes, extensions, and interior renovations for private clients. We design spaces that are deeply personal — shaped by how you live, not by convention.',
     list: ['New Build Residences', 'Extensions & Loft Conversions', 'Interior Architecture', 'Landscape Integration'],
-    image: '/images/services/residential-architecture.jpg', alt: 'Residential Architecture',
+    image: '/images/services/residential-architecture.webp', alt: 'Residential Architecture',
     textStyle: { marginBottom: '32px', marginRight: '32px' },
   },
   {
     num: '02', layout: 'il', title: 'Commercial Architecture',
     desc: 'Offices, cultural institutions, hospitality, and mixed-use developments. Spaces that perform commercially while expressing a clear architectural identity.',
     list: ['Office & Workspace Design', 'Retail & Hospitality', 'Cultural & Civic Buildings', 'Mixed-Use Developments'],
-    image: '/images/services/commercial-architecture.jpg', alt: 'Commercial Architecture',
+    image: '/images/services/commercial-architecture.webp', alt: 'Commercial Architecture',
     textStyle: { marginTop: '32px', marginLeft: '32px', marginBottom: '32px' },
   },
   {
     num: '03', layout: 'tl', title: 'Heritage Restoration',
     desc: 'Sensitive interventions on listed and historic buildings. We work within the constraints of conservation with care for what already exists — and for what should endure.',
     list: ['Listed Building Consent', 'Conservation Area Work', 'Structural Remediation', 'Adaptive Reuse'],
-    image: '/images/services/heritage-restoration.jpg', alt: 'Heritage Restoration',
+    image: '/images/services/heritage-restoration.webp', alt: 'Heritage Restoration',
     textStyle: { marginTop: '32px', marginRight: '32px', marginBottom: '32px' },
   },
   {
     num: '04', layout: 'il', title: 'Urban Planning and Masterplanning',
     desc: 'Large-scale site strategies and urban design frameworks that shape how people move through, inhabit, and experience a place over time.',
     list: ['Masterplan Design', 'Mixed-Use Strategies', 'Public Realm Design', 'Development Frameworks'],
-    image: '/images/services/urban-planning.jpg', alt: 'Urban Planning',
+    image: '/images/services/urban-planning.webp', alt: 'Urban Planning',
     textStyle: { marginTop: '32px', marginLeft: '32px' },
   },
 ]
@@ -165,7 +165,7 @@ export default function Services() {
       {/* ─── HERO ─── */}
       <section className="svc-hero">
         <div className="svc-hero__bg">
-          <img src="/images/services/services-hero-image-2.jpg" alt="Architecture studio interior" loading="eager" />
+          <img src="/images/services/services-hero-image-2.webp" alt="Architecture studio interior" loading="eager" />
           <div className="svc-hero__overlay"></div>
         </div>
         <div className="svc-hero__content">
@@ -197,12 +197,12 @@ export default function Services() {
       </section>
 
       {/* ─── SERVICE ROWS ─── */}
-      <section className="svc-services" style={{ position: 'relative' }}>
-        <div className="svc-services__inner">
-          {SERVICE_ROWS.map((row) => (
-            <div key={row.num} className={`svc-row svc-row--${row.layout}`}>
-              <div className="svc-row__text reveal" style={row.textStyle}>
-                <span className="svc-row__num" style={{ fontSize: '15px' }}>{row.num}</span>
+      <section className="svc-services-stack" style={{ position: 'relative' }}>
+        {SERVICE_ROWS.map((row) => (
+          <div key={row.num} className="svc-stack__card">
+            <div className={`svc-stack__inner svc-row--${row.layout}`}>
+              <div className="svc-row__text reveal">
+                <span className="svc-row__num">{row.num}</span>
                 <h3 className="svc-row__title">{row.title}</h3>
                 <p className="svc-row__desc">{row.desc}</p>
                 <ul className="svc-row__list">
@@ -213,8 +213,8 @@ export default function Services() {
                 <img src={row.image} alt={row.alt} loading="lazy" />
               </div>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </section>
 
       {/* ─── PILLARS ─── */}

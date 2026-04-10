@@ -7,24 +7,24 @@ import useImageFade from '../hooks/useImageFade'
 import useMobileGrayscale from '../hooks/useMobileGrayscale'
 
 const PROJECTS = [
-  { id: 'glass-pavilion', title: 'The Glass Pavilion', location: 'Sussex, UK', year: '2023', category: 'residential', image: '/images/index/glass-pavilion.jpg' },
-  { id: 'harbour-view-residence', title: 'Harbour View Residence', location: 'Cornwall, UK', year: '2021', category: 'residential', image: '/images/index/harbour-view-residence.jpg' },
-  { id: 'kensington-townhouse', title: 'Kensington Townhouse', location: 'London, UK', year: '2023', category: 'residential', image: '/images/index/kensington-townhouse.jpg' },
-  { id: 'lakeside-retreat', title: 'The Lakeside Retreat', location: 'Lake District, UK', year: '2022', category: 'residential', image: '/images/index/lakeside-retreat.jpg' },
-  { id: 'whitfield-mews', title: 'Whitfield Mews', location: 'Notting Hill, UK', year: '2022', category: 'residential', image: '/images/index/whitfield-mews.jpg' },
-  { id: 'clifftop-house', title: 'Clifftop House', location: 'Dorset, UK', year: '2020', category: 'residential', image: '/images/index/clifftop-house.jpg' },
-  { id: 'birch-grove-residence', title: 'Birch Grove Residence', location: 'Surrey, UK', year: '2019', category: 'residential', image: '/images/index/birch-grove-residence.jpg' },
-  { id: 'meridian-house', title: 'Meridian House', location: 'London, UK', year: '2022', category: 'commercial', image: '/images/index/meridian-house.jpg' },
-  { id: 'atrium-gallery', title: 'The Atrium Gallery', location: 'Edinburgh, UK', year: '2021', category: 'commercial', image: '/images/index/atrium-gallery.jpg' },
-  { id: 'clerkenwell-studios', title: 'Clerkenwell Studios', location: 'London, UK', year: '2023', category: 'commercial', image: '/images/index/clerkenwell-studios.jpg' },
-  { id: 'southwark-pavilion', title: 'Southwark Pavilion', location: 'London, UK', year: '2021', category: 'commercial', image: '/images/index/southwark-pavilion.jpg' },
-  { id: 'wharf-exchange', title: 'The Wharf Exchange', location: 'Bristol, UK', year: '2020', category: 'commercial', image: '/images/index/wharf-exchange.jpg' },
-  { id: 'mill-conversion', title: 'The Mill Conversion', location: 'Yorkshire, UK', year: '2022', category: 'restoration', image: '/images/index/mill-conversion.jpg' },
-  { id: 'stonebridge-manor', title: 'Stonebridge Manor', location: 'Cotswolds, UK', year: '2020', category: 'restoration', image: '/images/index/stonebridge-manor.jpg' },
-  { id: 'aldgate-chapel', title: 'Aldgate Chapel', location: 'London, UK', year: '2021', category: 'restoration', image: '/images/index/aldgate-chapel.jpg' },
-  { id: 'hebden-hall', title: 'Hebden Hall', location: 'West Yorkshire, UK', year: '2019', category: 'restoration', image: '/images/index/hebden-hall.jpg' },
-  { id: 'the-granary', title: 'The Granary', location: 'Norfolk, UK', year: '2022', category: 'restoration', image: '/images/index/the-granary.jpg' },
-  { id: 'garrison-barracks', title: 'Garrison Barracks', location: 'Portsmouth, UK', year: '2020', category: 'restoration', image: '/images/index/garrison-barracks.jpg' },
+  { id: 'glass-pavilion', title: 'The Glass Pavilion', location: 'Sussex, UK', year: '2023', category: 'residential', image: '/images/index/glass-pavilion.webp' },
+  { id: 'harbour-view-residence', title: 'Harbour View Residence', location: 'Cornwall, UK', year: '2021', category: 'residential', image: '/images/index/harbour-view-residence.webp' },
+  { id: 'kensington-townhouse', title: 'Kensington Townhouse', location: 'London, UK', year: '2023', category: 'residential', image: '/images/index/kensington-townhouse.webp' },
+  { id: 'lakeside-retreat', title: 'The Lakeside Retreat', location: 'Lake District, UK', year: '2022', category: 'residential', image: '/images/index/lakeside-retreat.webp' },
+  { id: 'whitfield-mews', title: 'Whitfield Mews', location: 'Notting Hill, UK', year: '2022', category: 'residential', image: '/images/index/whitfield-mews.webp' },
+  { id: 'clifftop-house', title: 'Clifftop House', location: 'Dorset, UK', year: '2020', category: 'residential', image: '/images/index/clifftop-house.webp' },
+  { id: 'birch-grove-residence', title: 'Birch Grove Residence', location: 'Surrey, UK', year: '2019', category: 'residential', image: '/images/index/birch-grove-residence.webp' },
+  { id: 'meridian-house', title: 'Meridian House', location: 'London, UK', year: '2022', category: 'commercial', image: '/images/index/meridian-house.webp' },
+  { id: 'atrium-gallery', title: 'The Atrium Gallery', location: 'Edinburgh, UK', year: '2021', category: 'commercial', image: '/images/index/atrium-gallery.webp' },
+  { id: 'clerkenwell-studios', title: 'Clerkenwell Studios', location: 'London, UK', year: '2023', category: 'commercial', image: '/images/index/clerkenwell-studios.webp' },
+  { id: 'southwark-pavilion', title: 'Southwark Pavilion', location: 'London, UK', year: '2021', category: 'commercial', image: '/images/index/southwark-pavilion.webp' },
+  { id: 'wharf-exchange', title: 'The Wharf Exchange', location: 'Bristol, UK', year: '2020', category: 'commercial', image: '/images/index/wharf-exchange.webp' },
+  { id: 'mill-conversion', title: 'The Mill Conversion', location: 'Yorkshire, UK', year: '2022', category: 'restoration', image: '/images/index/mill-conversion.webp' },
+  { id: 'stonebridge-manor', title: 'Stonebridge Manor', location: 'Cotswolds, UK', year: '2020', category: 'restoration', image: '/images/index/stonebridge-manor.webp' },
+  { id: 'aldgate-chapel', title: 'Aldgate Chapel', location: 'London, UK', year: '2021', category: 'restoration', image: '/images/index/aldgate-chapel.webp' },
+  { id: 'hebden-hall', title: 'Hebden Hall', location: 'West Yorkshire, UK', year: '2019', category: 'restoration', image: '/images/index/hebden-hall.webp' },
+  { id: 'the-granary', title: 'The Granary', location: 'Norfolk, UK', year: '2022', category: 'restoration', image: '/images/index/the-granary.webp' },
+  { id: 'garrison-barracks', title: 'Garrison Barracks', location: 'Portsmouth, UK', year: '2020', category: 'restoration', image: '/images/index/garrison-barracks.webp' },
 ]
 
 const PER_PAGE = 4
@@ -170,7 +170,7 @@ export default function Projects() {
       {/* ─── HERO ─── */}
       <section className="proj-hero">
         <div className="proj-hero__bg">
-          <img src="/images/projects/projects-hero-section-3.jpg" alt="Our Projects" loading="eager" />
+          <img src="/images/projects/projects-hero-section-3.webp" alt="Our Projects" loading="eager" />
         </div>
         <div className="proj-hero__overlay"></div>
         <div className="proj-hero__content">
@@ -205,8 +205,6 @@ export default function Projects() {
           <div className="home-projects__grid" id="worksGrid">
             {PROJECTS.map((project) => {
               const isVisible = visibleIds.has(project.id)
-              const visibleIndex = visible.findIndex((p) => p.id === project.id)
-              const stagger = visibleIndex % 3 === 1
               return (
                 <div
                   key={project.id}
@@ -217,7 +215,6 @@ export default function Projects() {
                     opacity: isVisible ? 1 : 0,
                     transform: isVisible ? 'translateY(0)' : 'translateY(12px)',
                     transition: 'opacity 0.3s ease, transform 0.3s ease',
-                    marginTop: stagger && typeof window !== 'undefined' && window.innerWidth >= 768 ? '3rem' : '',
                   }}
                 >
                   <Link to={`/project?id=${project.id}`}>

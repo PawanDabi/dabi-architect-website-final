@@ -9,8 +9,8 @@
     "area": "420 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Interior Design, Landscape",
-    "hero": "images/project/glass-pavilion-hero.jpg",
-    "thumbnail": "images/index/glass-pavilion.jpg",
+    "hero": "images/project/glass-pavilion-hero.webp",
+    "thumbnail": "images/index/glass-pavilion.webp",
     "description": "A study in transparency and form, the Glass Pavilion stands at the edge of the South Downs, where the horizon dissolves into sky. The structure is not a house \u2014 it is a frame for landscape; a threshold between the inhabited and the infinite.",
     "whatWeDid": "The brief called for a home that would honour its setting without competing with it. Our response was a linear pavilion of glass and exposed concrete, oriented precisely to capture both the morning light and the distant view of the sea. Every window is a painting. Every threshold is a ceremony.",
     "materials": ["Structural glass panels", "Exposed reinforced concrete", "Brushed stainless steel", "European oak flooring", "Natural stone cladding"],
@@ -23,12 +23,12 @@
       "Completion": "14 months construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "South elevation exterior" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Living space interior" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Garden terrace and landscape" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Bedroom with garden view" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "North facade at dusk" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Aerial \u2014 site and landscape" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "South elevation exterior" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Living space interior" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Garden terrace and landscape" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Bedroom with garden view" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "North facade at dusk" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Aerial \u2014 site and landscape" }
     ]
   },
   {
@@ -41,8 +41,8 @@
     "area": "310 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Interior Design",
-    "hero": "images/projects/harbour-view-residence-2.jpg",
-    "thumbnail": "images/index/harbour-view-residence.jpg",
+    "hero": "images/projects/harbour-view-residence-2.webp",
+    "thumbnail": "images/index/harbour-view-residence.webp",
     "description": "Perched on the cliffs overlooking a working harbour, this residence was designed to capture the ever-changing light of the Cornish coast. The form follows the natural contour of the land, stepping down toward the water in a series of terraced volumes.",
     "whatWeDid": "We worked closely with the client to develop a home that felt both anchored to its site and open to the sea. The material palette \u2014 local slate, weathered timber, and zinc \u2014 was chosen to age gracefully alongside the landscape. Every room frames a different aspect of the harbour below.",
     "materials": ["Cornish slate", "Weathered larch cladding", "Standing seam zinc roof", "Polished concrete floors", "Bronze window frames"],
@@ -55,12 +55,12 @@
       "Completion": "18 months construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Harbour elevation" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Open plan living area" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Terraced garden toward harbour" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Master bedroom sea view" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Approach at dusk" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Aerial site overview" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Harbour elevation" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Open plan living area" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Terraced garden toward harbour" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Master bedroom sea view" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Approach at dusk" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Aerial site overview" }
     ]
   },
   {
@@ -73,8 +73,8 @@
     "area": "560 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Interior Architecture, Joinery Design",
-    "hero": "images/about/about-hero-section.jpg",
-    "thumbnail": "images/index/kensington-townhouse.jpg",
+    "hero": "images/about/about-hero-section.webp",
+    "thumbnail": "images/index/kensington-townhouse.webp",
     "description": "A full renovation of a Grade II-listed Georgian townhouse in one of London\u2019s most prestigious streets. The project demanded a dialogue between historical preservation and contemporary living \u2014 respecting every original detail while quietly introducing modern comfort.",
     "whatWeDid": "We stripped the building back to its bones, restoring original plasterwork, cornicing, and timber floors. A new rear extension in bronze-clad glass provides a dramatic contemporary contrast. Bespoke joinery throughout unifies the old and the new.",
     "materials": ["Restored Georgian plasterwork", "Bronze-clad glass extension", "Reclaimed English oak", "Carrara marble", "Hand-forged ironmongery"],
@@ -87,12 +87,12 @@
       "Completion": "22 months construction"
     },
     "gallery": [
-      { "src": "images/project/living-space-interior.jpg", "caption": "Restored drawing room" },
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Front elevation" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Rear garden extension" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Principal bedroom" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Bronze extension at dusk" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Rear courtyard from above" }
+      { "src": "images/project/living-space-interior.webp", "caption": "Restored drawing room" },
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Front elevation" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Rear garden extension" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Principal bedroom" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Bronze extension at dusk" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Rear courtyard from above" }
     ]
   },
   {
@@ -105,8 +105,8 @@
     "area": "280 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Landscape Design",
-    "hero": "images/about/our-philosophy-interior.jpg",
-    "thumbnail": "images/index/lakeside-retreat.jpg",
+    "hero": "images/about/our-philosophy-interior.webp",
+    "thumbnail": "images/index/lakeside-retreat.webp",
     "description": "A low-slung timber dwelling nestled into the hillside above a glacial lake. The house is designed to disappear into its setting \u2014 a green roof merges with the meadow, while floor-to-ceiling glass opens the interior to panoramic water views.",
     "whatWeDid": "Working within the strict planning constraints of a National Park, we designed a home that treads lightly on the land. The building is partially embedded into the slope, reducing visual impact. Local stone and timber were sourced within a 20-mile radius.",
     "materials": ["Local Lakeland stone", "Siberian larch cladding", "Sedum green roof", "Rammed earth walls", "Reclaimed slate flooring"],
@@ -119,12 +119,12 @@
       "Completion": "16 months construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Lake elevation" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Living room lake view" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Meadow approach" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Bedroom with fell views" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Green roof integration" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Aerial lakeside context" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Lake elevation" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Living room lake view" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Meadow approach" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Bedroom with fell views" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Green roof integration" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Aerial lakeside context" }
     ]
   },
   {
@@ -137,8 +137,8 @@
     "area": "185 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Interior Design",
-    "hero": "images/about/our-style-architecture.jpg",
-    "thumbnail": "images/index/whitfield-mews.jpg",
+    "hero": "images/about/our-style-architecture.webp",
+    "thumbnail": "images/index/whitfield-mews.webp",
     "description": "A mews house transformation in the heart of Notting Hill. What was once a cramped two-storey carriage house has become a luminous three-bedroom home \u2014 achieved through a radical rethinking of section, a new basement level, and a sculptural rooflight that floods the stairwell with daylight.",
     "whatWeDid": "We excavated a new basement level, inserted a dramatic double-height void, and replaced the existing roof with a folded zinc form containing a hidden roof terrace. The interior is defined by bespoke oak joinery and a restrained palette of white plaster and polished concrete.",
     "materials": ["Zinc standing seam cladding", "White-oiled European oak", "Polished concrete", "Crittall-style steel glazing", "Hand-trowelled lime plaster"],
@@ -151,12 +151,12 @@
       "Completion": "12 months construction"
     },
     "gallery": [
-      { "src": "images/project/living-space-interior.jpg", "caption": "Double-height void" },
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Mews street elevation" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Roof terrace" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Bedroom with rooflight" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Zinc roof detail" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Mews context aerial" }
+      { "src": "images/project/living-space-interior.webp", "caption": "Double-height void" },
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Mews street elevation" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Roof terrace" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Bedroom with rooflight" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Zinc roof detail" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Mews context aerial" }
     ]
   },
   {
@@ -169,8 +169,8 @@
     "area": "350 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Landscape, Structural Engineering Coordination",
-    "hero": "images/services/services-hero-image-2.jpg",
-    "thumbnail": "images/index/clifftop-house.jpg",
+    "hero": "images/services/services-hero-image-2.webp",
+    "thumbnail": "images/index/clifftop-house.webp",
     "description": "Built on an exposed clifftop site overlooking the Jurassic Coast, this house is a study in resilience and restraint. The cantilevered concrete form appears to hover above the chalk headland, its weathering steel skin designed to patina over decades.",
     "whatWeDid": "The extreme coastal conditions demanded rigorous engineering collaboration. We designed the building to withstand 100mph winds while maintaining expansive glazing toward the sea. A sheltered courtyard provides calm outdoor space even in storms.",
     "materials": ["Cor-Ten weathering steel", "In-situ concrete", "Toughened laminated glass", "Portland stone", "Marine-grade stainless steel"],
@@ -183,12 +183,12 @@
       "Completion": "20 months construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Seaward elevation" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Living space with ocean view" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Sheltered courtyard" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Master suite" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Cor-Ten skin at sunset" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Clifftop site aerial" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Seaward elevation" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Living space with ocean view" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Sheltered courtyard" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Master suite" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Cor-Ten skin at sunset" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Clifftop site aerial" }
     ]
   },
   {
@@ -201,8 +201,8 @@
     "area": "480 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Interior Design, Garden Design",
-    "hero": "images/services/services-hero-image-3.jpg",
-    "thumbnail": "images/index/birch-grove-residence.jpg",
+    "hero": "images/services/services-hero-image-3.webp",
+    "thumbnail": "images/index/birch-grove-residence.webp",
     "description": "Set within a mature birch grove on the edge of the Surrey Hills, this family home was designed to weave between existing trees, preserving every one. The result is a home where nature is never more than a glance away \u2014 light filters through birch canopy into every room.",
     "whatWeDid": "The footprint was carefully composed around existing trees using a detailed arboricultural survey. The plan fragments into a series of pavilions connected by glazed links, allowing the grove to flow through the building. Natural ventilation is driven by the canopy microclimate.",
     "materials": ["White-washed brick", "Douglas fir glulam beams", "Anodised aluminium", "Limestone flooring", "Green roof planting"],
@@ -215,12 +215,12 @@
       "Completion": "15 months construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "View through birch grove" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Living pavilion interior" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Glazed link and garden" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Children\u2019s wing" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Evening through canopy" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Pavilion layout aerial" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "View through birch grove" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Living pavilion interior" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Glazed link and garden" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Children\u2019s wing" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Evening through canopy" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Pavilion layout aerial" }
     ]
   },
   {
@@ -233,8 +233,8 @@
     "area": "2,400 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Workplace Strategy, Interior Design",
-    "hero": "images/projects/meridian-house.jpg",
-    "thumbnail": "images/index/meridian-house.jpg",
+    "hero": "images/projects/meridian-house.webp",
+    "thumbnail": "images/index/meridian-house.webp",
     "description": "A new headquarters for a financial services firm, designed to challenge the conventions of corporate workspace. Meridian House replaces the corner office with a communal rooftop, the boardroom with a library, and the cubicle with flexible neighbourhoods.",
     "whatWeDid": "We gutted a 1960s concrete-framed office building and reimagined it as a modern workplace centred on wellbeing and collaboration. A new double-height reception with a living green wall sets the tone. Each floor is organised around a central timber staircase that encourages movement.",
     "materials": ["Exposed concrete soffit", "American black walnut", "Perforated brass screens", "Terrazzo flooring", "Living green walls"],
@@ -247,12 +247,12 @@
       "Completion": "18 months construction"
     },
     "gallery": [
-      { "src": "images/project/living-space-interior.jpg", "caption": "Double-height reception" },
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "New facade" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Rooftop terrace" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Flexible workspace" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Evening elevation" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Urban context" }
+      { "src": "images/project/living-space-interior.webp", "caption": "Double-height reception" },
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "New facade" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Rooftop terrace" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Flexible workspace" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Evening elevation" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Urban context" }
     ]
   },
   {
@@ -265,8 +265,8 @@
     "area": "1,800 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Exhibition Design, Lighting Design",
-    "hero": "images/projects/atrium-gallery.jpg",
-    "thumbnail": "images/index/atrium-gallery.jpg",
+    "hero": "images/projects/atrium-gallery.webp",
+    "thumbnail": "images/index/atrium-gallery.webp",
     "description": "A new contemporary art gallery inserted into a former Victorian warehouse in Edinburgh\u2019s Old Town. The centrepiece is a four-storey atrium carved from the heart of the building, bringing daylight deep into galleries that were once windowless storage vaults.",
     "whatWeDid": "We retained the massive sandstone walls and cast-iron columns while removing internal floors to create the central atrium. New concrete gallery floors cantilever from the existing walls. A rooftop extension in blackened timber houses a caf\u00e9 with views to Arthur\u2019s Seat.",
     "materials": ["Retained Victorian sandstone", "Cast-iron columns", "Board-marked concrete", "Blackened timber cladding", "Museum-grade LED lighting"],
@@ -279,12 +279,12 @@
       "Completion": "24 months construction"
     },
     "gallery": [
-      { "src": "images/project/living-space-interior.jpg", "caption": "Central atrium" },
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Warehouse entrance" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Gallery interior" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Rooftop caf\u00e9" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Atrium skylight" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Old Town context" }
+      { "src": "images/project/living-space-interior.webp", "caption": "Central atrium" },
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Warehouse entrance" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Gallery interior" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Rooftop caf\u00e9" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Atrium skylight" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Old Town context" }
     ]
   },
   {
@@ -297,8 +297,8 @@
     "area": "950 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Interior Design",
-    "hero": "images/services/services-hero-image-4.jpg",
-    "thumbnail": "images/index/clerkenwell-studios.jpg",
+    "hero": "images/services/services-hero-image-4.webp",
+    "thumbnail": "images/index/clerkenwell-studios.webp",
     "description": "A conversion of a former printworks into flexible creative studios for a collective of designers, architects, and makers. The raw industrial character of the building \u2014 exposed brickwork, steel trusses, polished concrete \u2014 was preserved and celebrated.",
     "whatWeDid": "We inserted a series of freestanding timber \u2018pods\u2019 within the open warehouse floor, providing private studios, meeting rooms, and phone booths without touching the historic fabric. A shared workshop and materials library anchor the ground floor.",
     "materials": ["Exposed London stock brick", "Douglas fir pod structures", "Polished concrete", "Perforated steel mezzanine", "Recycled rubber flooring"],
@@ -311,12 +311,12 @@
       "Completion": "10 months construction"
     },
     "gallery": [
-      { "src": "images/project/living-space-interior.jpg", "caption": "Open studio floor" },
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Printworks facade" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Shared courtyard" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Timber pod studio" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Materials library" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Mezzanine overview" }
+      { "src": "images/project/living-space-interior.webp", "caption": "Open studio floor" },
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Printworks facade" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Shared courtyard" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Timber pod studio" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Materials library" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Mezzanine overview" }
     ]
   },
   {
@@ -329,8 +329,8 @@
     "area": "340 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Public Realm Design",
-    "hero": "images/about/about-us-modern-home.jpg",
-    "thumbnail": "images/index/southwark-pavilion.jpg",
+    "hero": "images/about/about-us-modern-home.webp",
+    "thumbnail": "images/index/southwark-pavilion.webp",
     "description": "A community pavilion on the banks of the Thames, designed to host markets, exhibitions, and public events. The structure is an exercise in lightness \u2014 a floating timber canopy supported by slender steel columns, open on all sides to the river.",
     "whatWeDid": "We designed a pavilion that could be fully open in summer and enclosed with sliding glass panels in winter. The cross-laminated timber roof spans 18 metres without intermediate supports, creating a column-free event space beneath.",
     "materials": ["Cross-laminated timber roof", "Slender steel columns", "Sliding glass enclosure", "Yorkstone paving", "Corten steel planters"],
@@ -343,12 +343,12 @@
       "Completion": "8 months construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "River elevation" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Event space interior" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Thames-side terrace" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Market day" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Pavilion at dusk" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Riverside context" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "River elevation" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Event space interior" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Thames-side terrace" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Market day" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Pavilion at dusk" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Riverside context" }
     ]
   },
   {
@@ -361,8 +361,8 @@
     "area": "3,200 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Urban Design, Interior Design",
-    "hero": "images/resources/architecture-of-silence.jpg",
-    "thumbnail": "images/index/wharf-exchange.jpg",
+    "hero": "images/resources/architecture-of-silence.webp",
+    "thumbnail": "images/index/wharf-exchange.webp",
     "description": "A mixed-use development on Bristol\u2019s historic harbourside, combining co-working spaces, a ground-floor food hall, and a public rooftop garden. The building mediates between the industrial heritage of the docks and the contemporary energy of the city.",
     "whatWeDid": "We designed a building that steps back as it rises, creating generous terraces at each level. The ground floor is entirely public, with the food hall opening directly onto the quayside. Upper floors offer flexible co-working spaces with harbour views.",
     "materials": ["Handmade brick (dock-red blend)", "Weathered brass panels", "Precast concrete frames", "Reclaimed timber decking", "Planted terraces"],
@@ -375,12 +375,12 @@
       "Completion": "22 months construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Harbourside elevation" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Food hall interior" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Rooftop garden" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Co-working floor" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Quayside at evening" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Harbourside aerial" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Harbourside elevation" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Food hall interior" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Rooftop garden" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Co-working floor" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Quayside at evening" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Harbourside aerial" }
     ]
   },
   {
@@ -393,8 +393,8 @@
     "area": "1,200 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Heritage Consultation, Structural Repair",
-    "hero": "images/projects/mill-conversion.jpg",
-    "thumbnail": "images/index/mill-conversion.jpg",
+    "hero": "images/projects/mill-conversion.webp",
+    "thumbnail": "images/index/mill-conversion.webp",
     "description": "The conversion of a Grade II*-listed Georgian textile mill into eight residential apartments. The project required the delicate balance of preserving 200 years of industrial patina while creating warm, contemporary homes within the massive stone walls.",
     "whatWeDid": "We retained the original stone walls, cast-iron columns, and timber king-post trusses, inserting new living spaces as freestanding elements within the shell. Each apartment has a unique character defined by its position in the mill \u2014 from double-height loom floors to intimate attic spaces beneath the roof trusses.",
     "materials": ["Retained Yorkshire stone", "Restored cast-iron columns", "Reclaimed mill timber", "Lime mortar repointing", "Hand-finished plaster"],
@@ -407,12 +407,12 @@
       "Completion": "26 months construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Mill exterior restored" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Loom floor apartment" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Mill courtyard" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Attic apartment" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Cast-iron columns detail" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Valley setting aerial" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Mill exterior restored" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Loom floor apartment" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Mill courtyard" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Attic apartment" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Cast-iron columns detail" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Valley setting aerial" }
     ]
   },
   {
@@ -425,8 +425,8 @@
     "area": "680 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Conservation, Landscape Restoration",
-    "hero": "images/projects/stonebridge-manor.jpg",
-    "thumbnail": "images/index/stonebridge-manor.jpg",
+    "hero": "images/projects/stonebridge-manor.webp",
+    "thumbnail": "images/index/stonebridge-manor.webp",
     "description": "A comprehensive restoration of a 17th-century Cotswold manor house and its surrounding gardens. The project returned the building to its original splendour while discreetly upgrading its environmental performance and accessibility.",
     "whatWeDid": "Working with English Heritage, we repaired the Cotswold stone roof using traditional techniques, restored original lime plaster interiors, and rebuilt the collapsed orangery. A new underground services wing provides modern plant rooms without altering the historic silhouette.",
     "materials": ["Cotswold limestone (local quarry match)", "Traditional lime plaster", "Handmade clay roof tiles", "Reclaimed oak beams", "Lead flashings"],
@@ -439,12 +439,12 @@
       "Completion": "30 months construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Manor south elevation" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Restored great hall" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Walled garden" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Orangery restoration" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Manor at twilight" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Estate grounds aerial" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Manor south elevation" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Restored great hall" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Walled garden" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Orangery restoration" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Manor at twilight" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Estate grounds aerial" }
     ]
   },
   {
@@ -457,8 +457,8 @@
     "area": "420 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Conservation, Liturgical Design",
-    "hero": "images/resources/restoration-as-practice.jpg",
-    "thumbnail": "images/index/aldgate-chapel.jpg",
+    "hero": "images/resources/restoration-as-practice.webp",
+    "thumbnail": "images/index/aldgate-chapel.webp",
     "description": "The restoration and reordering of a bomb-damaged Victorian chapel in the City of London. The project healed 80 years of deterioration while reimagining the interior for contemporary worship and community use.",
     "whatWeDid": "We stabilised the war-damaged north wall, restored the original polychrome brickwork, and inserted a new oak liturgical platform. A subtle lighting scheme reveals the chapel\u2019s spatial drama \u2014 particularly the surviving Victorian stained glass \u2014 without competing with it.",
     "materials": ["Restored polychrome brickwork", "English oak liturgical furniture", "Lime mortar consolidation", "Encaustic tile restoration", "Handmade beeswax candle fittings"],
@@ -471,12 +471,12 @@
       "Completion": "14 months construction"
     },
     "gallery": [
-      { "src": "images/project/living-space-interior.jpg", "caption": "Restored nave interior" },
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Chapel street elevation" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Churchyard garden" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Stained glass detail" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Oak liturgical platform" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "City context aerial" }
+      { "src": "images/project/living-space-interior.webp", "caption": "Restored nave interior" },
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Chapel street elevation" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Churchyard garden" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Stained glass detail" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Oak liturgical platform" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "City context aerial" }
     ]
   },
   {
@@ -489,8 +489,8 @@
     "area": "900 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Heritage Conservation, Community Consultation",
-    "hero": "images/resources/material-honesty.jpg",
-    "thumbnail": "images/index/hebden-hall.jpg",
+    "hero": "images/resources/material-honesty.webp",
+    "thumbnail": "images/index/hebden-hall.webp",
     "description": "The rescue and restoration of a derelict Jacobean hall for community use. The building had been abandoned for 30 years and required extensive structural stabilisation before any restoration could begin.",
     "whatWeDid": "We led a phased rescue programme over three years, beginning with emergency structural works and culminating in the full restoration of the hall as a community arts centre. Original plaster ceilings, stone mullioned windows, and a rare Jacobean staircase were all conserved.",
     "materials": ["Yorkshire millstone grit", "Lime putty plaster", "Green oak structural repairs", "Handmade glass (crown glass process)", "Traditional lead roofing"],
@@ -503,12 +503,12 @@
       "Completion": "36 months phased construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Restored hall exterior" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Great hall interior" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Hall grounds" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Jacobean staircase" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Stone mullion windows" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Valley context" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Restored hall exterior" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Great hall interior" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Hall grounds" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Jacobean staircase" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Stone mullion windows" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Valley context" }
     ]
   },
   {
@@ -521,8 +521,8 @@
     "area": "240 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Structural Conservation",
-    "hero": "images/resources/light-as-material.jpg",
-    "thumbnail": "images/index/the-granary.jpg",
+    "hero": "images/resources/light-as-material.webp",
+    "thumbnail": "images/index/the-granary.webp",
     "description": "The conversion of a 19th-century agricultural granary into a weekend retreat. The barn\u2019s honest timber structure \u2014 massive oak posts and beams darkened by centuries of grain dust \u2014 became the defining element of the interior.",
     "whatWeDid": "We inserted a minimal intervention: a concrete floor slab, a freestanding kitchen and bathroom block, and full-height glazing at each gable end. The oak frame was cleaned and repaired but left otherwise untouched. The building speaks for itself.",
     "materials": ["Existing oak timber frame", "Board-marked concrete", "Cor-Ten steel gable frames", "Lime-washed brick infill", "Raw linen curtains"],
@@ -535,12 +535,12 @@
       "Completion": "9 months construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Granary in landscape" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Oak frame interior" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Gable glazing" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Sleeping loft" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Evening glow" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Norfolk farmland aerial" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Granary in landscape" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Oak frame interior" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Gable glazing" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Sleeping loft" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Evening glow" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Norfolk farmland aerial" }
     ]
   },
   {
@@ -553,8 +553,8 @@
     "area": "2,100 m\u00b2",
     "status": "Completed",
     "services": "Architecture, Conservation Management, Accessibility Design",
-    "hero": "images/resources/building-slowly.jpg",
-    "thumbnail": "images/index/garrison-barracks.jpg",
+    "hero": "images/resources/building-slowly.webp",
+    "thumbnail": "images/index/garrison-barracks.webp",
     "description": "The adaptive reuse of a Napoleonic-era garrison barracks as a museum and visitor centre for Portsmouth\u2019s naval heritage. The building\u2019s austere military character \u2014 thick stone walls, iron-barred windows, parade-ground symmetry \u2014 was preserved as the primary exhibit.",
     "whatWeDid": "We designed a museum experience that uses the building itself as the main artefact. New interventions are minimal and reversible \u2014 freestanding display cases, suspended lighting rigs, and a glass-floored mezzanine that reveals the original flagstone floor beneath. Full wheelchair accessibility was achieved without altering any historic fabric.",
     "materials": ["Retained Portland stone walls", "Glass mezzanine floor", "Blackened steel display cases", "Restored iron window bars", "Flagstone conservation"],
@@ -567,12 +567,12 @@
       "Completion": "20 months construction"
     },
     "gallery": [
-      { "src": "images/project/south-elevation-exterior.jpg", "caption": "Barracks parade front" },
-      { "src": "images/project/living-space-interior.jpg", "caption": "Museum gallery" },
-      { "src": "images/project/garden-terrace-landscape.jpg", "caption": "Parade ground" },
-      { "src": "images/project/bedroom-garden-view.jpg", "caption": "Glass mezzanine" },
-      { "src": "images/project/north-facade-dusk.jpg", "caption": "Stone wall detail" },
-      { "src": "images/project/aerial-site-landscape.jpg", "caption": "Garrison aerial" }
+      { "src": "images/project/south-elevation-exterior.webp", "caption": "Barracks parade front" },
+      { "src": "images/project/living-space-interior.webp", "caption": "Museum gallery" },
+      { "src": "images/project/garden-terrace-landscape.webp", "caption": "Parade ground" },
+      { "src": "images/project/bedroom-garden-view.webp", "caption": "Glass mezzanine" },
+      { "src": "images/project/north-facade-dusk.webp", "caption": "Stone wall detail" },
+      { "src": "images/project/aerial-site-landscape.webp", "caption": "Garrison aerial" }
     ]
   }
 ]
