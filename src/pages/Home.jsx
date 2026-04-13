@@ -148,10 +148,6 @@ export default function Home() {
             <Link to="/projects" className="hero__btn hero__btn--ghost">View Our Work</Link>
           </div>
         </div>
-        <div className="hero__scroll">
-          <span className="scroll-label">Scroll</span>
-          <div className="scroll-line"></div>
-        </div>
       </section>
 
       {/* ─── PHILOSOPHY ─── */}

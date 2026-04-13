@@ -21,6 +21,11 @@
   --grey-800:     #262626;
   --accent:       #ec5b13;
 
+  --line:         rgba(255, 255, 255, 0.15);
+  --line-hover:   rgba(255, 255, 255, 0.4);
+  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
+  --max-w:        1600px;
+
   --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --font-serif:   'Cormorant Garamond', 'Georgia', serif;
 
@@ -537,36 +542,6 @@ body::after {
 .hero__btn--ghost:hover {
   color: var(--white);
   border-color: var(--white);
-}
-
-/* Scroll indicator */
-.hero__scroll {
-  position: absolute;
-  bottom: 40px;
-  right: clamp(20px, 4vw, 64px);
-  z-index: 2;
-}
-
-.scroll-label {
-  font-size: 9px;
-  font-weight: 400;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255,0.35);
-}
-
-@keyframes scrollDrop {
-  0%   { transform: scaleY(0); transform-origin: top; opacity: 0; }
-  40%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
-  60%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
-  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
-}
-
-.scroll-line {
-  width: 1px;
-  height: 48px;
-  background: rgba(255, 255, 255,0.3);
-  animation: scrollDrop 2.2s ease-in-out infinite;
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -1329,8 +1304,6 @@ body::after {
     bottom: clamp(60px, 8vw, 100px);
     left: clamp(24px, 4vw, 48px);
   }
-
-  .hero__scroll { right: 20px; }
 
   .works__header {
     flex-direction: column;
@@ -3386,7 +3359,6 @@ body::after {
 
 @media (prefers-reduced-motion: reduce) {
   .hero__image { animation: none; }
-  .scroll-line { animation: none; }
   .reveal {
     opacity: 1;
     transform: none;
