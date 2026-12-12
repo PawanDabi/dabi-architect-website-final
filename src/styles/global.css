@@ -3423,8 +3423,14 @@ body::after {
 }
 /* studio name as artwork: DABI in Vonca ExtraBold, ARCHITECTS in Vonca ExtraLight (#999999) */
 .preloader__name img {
-  width: min(90vw, 1600px);
+  width: min(65vw, 1200px);
   height: auto;
   max-height: 70vh;
   object-fit: contain;
+}
+/* phones: narrower side gaps so the name stays readable */
+@media (max-width: 600px) {
+  .preloader__name img {
+    width: 86vw;
+  }
 }
