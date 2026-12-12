@@ -6,6 +6,7 @@ import useHeroReveal from '../hooks/useHeroReveal'
 import useSectionDividers from '../hooks/useSectionDividers'
 import useImageFade from '../hooks/useImageFade'
 import useMobileGrayscale from '../hooks/useMobileGrayscale'
+import { usePreloaderDone } from '../lib/preloader'
 
 const PROJECTS = [
   { id: 'glass-pavilion', title: 'The Glass Pavilion', location: 'Sussex, UK', year: '2023', category: 'residential', image: '/images/index/glass-pavilion.webp' },
@@ -35,9 +36,10 @@ export default function Home() {
   const [activeFilter, setActiveFilter] = useState('all')
   const [activePage, setActivePage] = useState(1)
   const philoImgsRef = useRef([])
+  const preloaded = usePreloaderDone()
 
   useScrollReveal()
-  useHeroReveal()
+  useHeroReveal(preloaded)
   useSectionDividers()
   useImageFade()
   useMobileGrayscale()
@@ -126,14 +128,18 @@ export default function Home() {
         <div className="hero__bg">
           <img
             src="/images/home-bg.webp"
-            alt="Craig Harrison Architecture"
+            alt="Dabi Architects Architecture"
             className="hero__image"
             loading="eager"
           />
           <div className="hero__overlay"></div>
         </div>
         <div className="hero__content">
-          <h1 className="hero__title reveal">Architecture<br/>With<br/> Conviction.</h1>
+          <h1 className="hero__title">
+            <span className="hero__title-line"><span>Architecture</span></span>
+            <span className="hero__title-line"><span>With</span></span>
+            <span className="hero__title-line"><span>Conviction.</span></span>
+          </h1>
           <p className="hero__subtitle reveal">
             Residential &nbsp;&middot;&nbsp; Commercial &nbsp;&middot;&nbsp; Heritage &nbsp;&middot;&nbsp; Interior
           </p>

@@ -19,7 +19,7 @@ const PRINCIPLES = [
 ]
 
 const TEAM = [
-  { name: 'Craig Harrison', role: 'Principal Architect', img: 'craig-harrison-portrait.webp' },
+  { name: 'Dabi Architects', role: 'Principal Architect', img: 'principal-portrait.webp' },
   { name: 'Clara Osei', role: 'Associate, Residential', img: 'clara-osei-portrait.webp' },
   { name: 'James Whitmore', role: 'Associate, Commercial', img: 'james-whitmore-portrait.webp' },
   { name: 'Priya Mehta', role: 'Senior Architect', img: 'priya-mehta-portrait.webp' },
@@ -169,12 +169,12 @@ export default function About() {
         <SectionDivider />
         <div className="abt-founders__inner">
           <div className="abt-founders__img anim-left">
-            <img src="/images/about/craig-harrison-founder.webp" alt="Craig Harrison — Founder" loading="lazy" />
+            <img src="/images/about/principal-founder.webp" alt="Dabi Architects — Founder" loading="lazy" />
           </div>
           <div className="abt-founders__textbox">
             <h2 className="abt-founders__title anim-up">Meet the Founders</h2>
             <p className="abt-founders__body anim-up stagger-1">
-              We're Craig Harrison and Clara Osei, co-founders of Craig Harrison Architects — an award-winning architecture practice committed to designing spaces that are both breathtaking and effortlessly functional.
+              We're Dabi Architects, co-founded with Clara Osei — an award-winning architecture practice committed to designing spaces that are both breathtaking and effortlessly functional.
             </p>
             <p className="abt-founders__body anim-up stagger-2">
               After hundreds of projects and thousands of conversations, we've developed a proven approach that blends deep listening, material honesty, and spatial clarity — turning buildings into sanctuaries that feel as though they could not have been built anywhere else.

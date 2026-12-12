@@ -50,7 +50,7 @@ export default function Navbar() {
     <>
       <nav className={navClass} id="nav">
         <div className="nav__logo">
-          <Link to="/">Craig Harrison<span>Architecture · Interior · Design</span></Link>
+          <Link to="/">Dabi Architects<span>Creating Spaces Where Life Thrives</span></Link>
         </div>
         <button
           className={`nav__toggle${menuOpen ? ' open' : ''}`}
@@ -76,7 +76,7 @@ export default function Navbar() {
           <li><Link to="/contact" className="overlay-link" data-num="04">Let's Chat</Link></li>
         </ul>
         <div className="nav__overlay-footer">
-          <p>studio@craigharrison.co.uk</p>
+          <p>studio@dabiarchitects.com</p>
           <p>+44 (0)20 7123 4567</p>
         </div>
       </div>

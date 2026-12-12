@@ -47,11 +47,11 @@ const PROCESS_STEPS = [
 ]
 
 const TESTIMONIALS = [
-  { quote: '"Craig and his team transformed our brief into something far beyond what we imagined. The attention to light, material, and proportion is extraordinary."', name: 'James & Eleanor Whitmore', project: 'The Glass Pavilion, Sussex' },
+  { quote: '"The Dabi Architects team transformed our brief into something far beyond what we imagined. The attention to light, material, and proportion is extraordinary."', name: 'James & Eleanor Whitmore', project: 'The Glass Pavilion, Sussex' },
   { quote: '"From the first conversation to the final handover, the process was seamless. They listen before they draw — and it shows in every detail."', name: 'Dr. Aisha Patel', project: 'Harbour View Residence, Cornwall' },
   { quote: '"The restoration of Stonebridge Manor was a masterclass in restraint. They honoured what was there and quietly elevated everything else."', name: 'The Stonebridge Trust', project: 'Stonebridge Manor, Cotswolds' },
   { quote: '"They don\'t just design buildings — they design the feeling of being inside one. Our home feels like it has always been here."', name: 'Sarah & David Chen', project: 'Lakeside Retreat, Lake District' },
-  { quote: '"Working with Craig Harrison was a lesson in patience and precision. They refused to rush, and the result speaks for itself — every corner is considered."', name: 'Richard Aldridge', project: 'Kensington Townhouse, London' },
+  { quote: '"Working with Dabi Architects was a lesson in patience and precision. They refused to rush, and the result speaks for itself — every corner is considered."', name: 'Richard Aldridge', project: 'Kensington Townhouse, London' },
   { quote: '"The way they handled the listed building consent process alone was worth it. Meticulous, respectful, and deeply knowledgeable about heritage."', name: 'Heritage England Review Panel', project: 'Aldgate Chapel, London' },
   { quote: '"Our office feels nothing like an office. People walk in and exhale. That was exactly the brief — and they nailed it."', name: 'Marcus Webb, CEO', project: 'Meridian House, London' },
   { quote: '"They understood that a community building needs to belong to everyone. The pavilion feels open, generous, and completely unpretentious."', name: 'Cllr. Diane Foster', project: 'Southwark Pavilion, London' },

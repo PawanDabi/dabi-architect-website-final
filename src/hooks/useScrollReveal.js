@@ -2,7 +2,11 @@ import { useEffect } from 'react'
 
 export default function useScrollReveal() {
   useEffect(() => {
-    const items = document.querySelectorAll('.reveal')
+    // hero's own .reveal elements are choreographed by useHeroReveal,
+    // gated on the preloader finishing — exclude them here
+    const items = Array.from(document.querySelectorAll('.reveal')).filter(
+      (el) => !el.closest('.hero')
+    )
     if (!items.length) return
 
     const observer = new IntersectionObserver(

@@ -38,7 +38,7 @@ const SERVICE_ROWS = [
 ]
 
 const PILLARS = [
-  { icon: 'draw', title: 'Studio-Led Design', desc: 'Every project is led personally by Craig Harrison — not delegated to a junior team. You get the full attention of the principal architect, from first sketch to final build.' },
+  { icon: 'draw', title: 'Studio-Led Design', desc: 'Every project is led personally by Dabi Architects — not delegated to a junior team. You get the full attention of the principal architect, from first sketch to final build.' },
   { icon: 'target', title: 'Vision to Reality', desc: 'Bringing your project to life requires more than a good idea — it demands precision, intention, and a thoughtful process executed with absolute conviction.' },
   { icon: 'map', title: 'Eliminate Guesswork', desc: 'With a structured brief, precise drawings, and clear specifications, every decision is made with confidence — no surprises, no ambiguity, no wasted time.' },
   { icon: 'home_work', title: 'Crafted and Considered', desc: 'Every building we deliver is both architecturally resolved and deeply functional — spaces that work as beautifully as they look.' },
@@ -190,7 +190,7 @@ export default function Services() {
               We offer a full spectrum of architectural services — from initial site appraisal and planning advice through to technical design and construction oversight. Our work spans residential, commercial, and heritage projects across the United Kingdom and Europe.
             </p>
             <p className="svc-intro__body reveal" style={{ marginTop: '20px' }}>
-              Each engagement is led personally by Craig Harrison. We do not outsource design. We do not dilute our attention across dozens of simultaneous projects. The result is architecture that is genuinely resolved — in every detail, at every scale.
+              Each engagement is led personally by Dabi Architects. We do not outsource design. We do not dilute our attention across dozens of simultaneous projects. The result is architecture that is genuinely resolved — in every detail, at every scale.
             </p>
           </div>
         </div>

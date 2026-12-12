@@ -7,14 +7,14 @@ export default function Footer() {
             <p className="footer__col-title">Studio</p>
             <address>
               14 Whitfield Street<br />
-              Fitzrovia, London<br />
+              Fitzrovia, Indore<br />
               W1T 2RH, United Kingdom
             </address>
           </div>
 
           <div className="footer__col">
             <p className="footer__col-title">Contact</p>
-            <p><span>studio@craigharrison.co.uk</span></p>
+            <p><span>studio@dabiarchitects.com</span></p>
             <p><span>+44 (0)20 7123 4567</span></p>
           </div>
 

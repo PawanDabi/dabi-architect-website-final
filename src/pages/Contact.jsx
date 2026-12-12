@@ -13,7 +13,7 @@ const BUBBLE_TEXTS = [
 
 const CARDS = [
   { icon: 'location_on', label: 'Studio Address', value: <address>14 Whitfield Street<br />Fitzrovia, London<br />W1T 2RH, United Kingdom</address>, delay: '0s' },
-  { icon: 'mail', label: 'Email', value: <><span style={{ color: 'var(--grey-300)' }}>studio@craigharrison.co.uk</span><p className="contact-card__note">We aim to respond within 48 hours.</p></>, delay: '0.1s' },
+  { icon: 'mail', label: 'Email', value: <><span style={{ color: 'var(--grey-300)' }}>studio@dabiarchitects.com</span><p className="contact-card__note">We aim to respond within 48 hours.</p></>, delay: '0.1s' },
   { icon: 'call', label: 'Telephone', value: <><span style={{ color: 'var(--grey-300)' }}>+44 (0)20 7123 4567</span><p className="contact-card__note">Mon – Fri, 9:00 – 18:00 GMT</p></>, delay: '0.2s' },
   { icon: 'schedule', label: 'Working Hours', value: <>Monday – Friday<br />9:00 AM – 6:00 PM GMT<p className="contact-card__note">Closed on weekends & bank holidays.</p></>, delay: '0.3s' },
   { icon: 'group', label: 'Follow the Studio', value: <div className="contact-card__social"><span style={{ color: 'var(--grey-300)' }}>Instagram →</span><span style={{ color: 'var(--grey-300)' }}>LinkedIn →</span></div>, delay: '0.4s' },
@@ -141,14 +141,14 @@ export default function Contact() {
 
               {/* FRONT */}
               <div className="enq-flip__front">
-                <p className="enq-front__tag">Craig Harrison Architects</p>
+                <p className="enq-front__tag">Dabi Architects</p>
                 <div className="enq-front__center">
                   <h2 className="enq-front__heading">New<br /><em>Enquiry.</em></h2>
                   <p className="enq-front__desc">Every great project begins with a conversation. Tell us about your vision, your site, and your timeline — we will take it from there.</p>
                 </div>
                 <div className="enq-front__bottom">
                   <div className="enq-front__info">
-                    <p>studio@craigharrison.co.uk</p>
+                    <p>studio@dabiarchitects.com</p>
                     <p>+44 (0)20 7123 4567</p>
                   </div>
                   <button className="enq-front__btn" onClick={() => setEnqFlipped(true)}>

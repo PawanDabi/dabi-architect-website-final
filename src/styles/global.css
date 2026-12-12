@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ══════════════════════════════════════════════════════════════
-   CRAIG HARRISON ARCHITECTS
+   DABI ARCHITECTS
    Portfolio Stylesheet — React Migration
    Design System: Scandinavian Minimalism + Swiss Typography
    ══════════════════════════════════════════════════════════════ */
@@ -122,6 +122,11 @@ address {
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+/* hero's .reveal elements are animated directly by GSAP (useHeroReveal) —
+   the CSS transition would otherwise fight the tween frame-by-frame */
+.hero .reveal {
+  transition: none;
 }
 
 /* ─── CUSTOM CURSOR ──────────────────────────────────────────── */
@@ -440,9 +445,11 @@ body::after {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  will-change: transform;
+  will-change: transform, clip-path;
   filter: grayscale(100%);
   transition: filter 1.2s ease;
+  clip-path: inset(6% 5% 6% 5%);
+  transform: scale(1.1);
 }
 
 .hero:hover .hero__image {
@@ -492,6 +499,15 @@ body::after {
   letter-spacing: -0.01em;
   color: var(--white);
   display: block;
+}
+.hero__title-line {
+  display: block;
+  overflow: hidden;
+}
+.hero__title-line > span {
+  display: block;
+  transform: translateY(115%);
+  will-change: transform;
 }
 
 .hero__subtitle {
@@ -3358,11 +3374,286 @@ body::after {
 .project-card.touch-active img                { filter: grayscale(0%) !important; transform: scale(1.05); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__image { animation: none; }
+  .hero__image {
+    animation: none;
+    clip-path: none;
+    transform: none;
+  }
+  .hero__title-line > span {
+    transform: none;
+  }
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PRELOADER — drafting-sheet intro (plays once, on full page load)
+   ══════════════════════════════════════════════════════════════ */
+.mono-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.preloader {
+  --pl-bg:    #0a0a0a;
+  --pl-line:  #262626;
+  --pl-bone:  #ECE8E1;
+  --pl-brass: #B08D57;
+  --pl-mono:  'JetBrains Mono', ui-monospace, monospace;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
+.preloader__plan {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.23;
+}
+.preloader__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 46% 38% at 50% 53%,
+    rgba(10, 10, 10, 0.5) 0%,
+    rgba(10, 10, 10, 0.22) 60%,
+    rgba(10, 10, 10, 0) 100%
+  );
+}
+.preloader__plan svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.preloader__beam {
+  position: absolute;
+  left: clamp(20px, 4vw, 64px);
+  right: clamp(20px, 4vw, 64px);
+  top: 12%;
+  height: 1px;
+  background: var(--pl-brass);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.preloader__beam span {
+  position: absolute;
+  left: -1px;
+  top: -9px;
+  display: block;
+  width: 15px;
+  height: 18px;
+  border-left: 1px solid var(--pl-brass);
+  border-top: 1px solid var(--pl-brass);
+  border-bottom: 1px solid var(--pl-brass);
+}
+@media (max-width: 767px) {
+  .preloader__plan {
+    opacity: 0.26;
+  }
+  .preloader__vignette {
+    background: radial-gradient(
+      ellipse 56% 36% at 50% 53%,
+      rgba(10, 10, 10, 0.55) 0%,
+      rgba(10, 10, 10, 0.26) 62%,
+      rgba(10, 10, 10, 0) 100%
+    );
+  }
+}
+.preloader__panels {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.preloader__panel {
+  background: var(--pl-bg);
+  border-right: 1px solid var(--pl-line);
+  /* covers sub-pixel seams between panels at fractional device-pixel
+     ratios — travels with the panel's own transform, unlike a static
+     backdrop on the container, so the lift-away reveal still works */
+  box-shadow: 1px 0 0 0 var(--pl-bg);
+  will-change: transform;
+}
+.preloader__name {
+  align-self: center;
+  margin: auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(0.35em, 1.2vw, 0.6em);
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 6.6vw, 6.2rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  white-space: nowrap;
+  filter: drop-shadow(0 0 18px rgba(176, 141, 87, 0.28));
+  animation: pl-name-glow 5s ease-in-out infinite;
+}
+@keyframes pl-name-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 18px rgba(176, 141, 87, 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 0 24px rgba(207, 162, 104, 0.36));
+  }
+}
+.preloader__word {
+  display: inline-flex;
+}
+.preloader__word > span {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #f6f1e6 0%,
+    #f4eedd 55%,
+    #e9d7b4 82%,
+    #d6bd8e 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  will-change: transform, opacity;
+}
+.preloader__rule {
+  position: relative;
+  align-self: center;
+  width: min(560px, 68vw);
+  height: 1px;
+  margin-top: clamp(20px, 3.2vh, 34px);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(176, 141, 87, 0.9) 22%,
+    rgba(176, 141, 87, 0.9) 78%,
+    transparent
+  );
+  overflow: visible;
+}
+.preloader__rule i {
+  position: absolute;
+  top: -0.5px;
+  left: 0;
+  height: 2px;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(247, 243, 234, 0.95),
+    transparent
+  );
+  filter: drop-shadow(0 0 7px rgba(247, 243, 234, 0.85));
+  animation: pl-glint 2.4s cubic-bezier(0.6, 0.05, 0.35, 0.95) infinite;
+  will-change: transform;
+}
+@keyframes pl-glint {
+  0% {
+    transform: translateX(-130%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  62% {
+    transform: translateX(290%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(290%);
+    opacity: 0;
+  }
+}
+.preloader__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 4vw, 56px);
+}
+.preloader__name,
+.preloader__rule {
+  flex-shrink: 0;
+}
+.preloader__name + .preloader__rule {
+  margin-top: clamp(20px, 3.2vh, 34px);
+}
+.preloader__foot--bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--grey-400);
+}
+.preloader__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--grey-400);
+  font-family: var(--pl-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.preloader__counter {
+  color: var(--pl-brass);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--pl-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+}
+
+/* ---- CAD-viewport chrome: coords, UCS, ViewCube ---- */
+.preloader__chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.preloader__statusbar {
+  position: absolute;
+  left: clamp(22px, 4vw, 56px);
+  bottom: calc(clamp(22px, 4vw, 56px) + 40px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.preloader__ucs {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.preloader__coords {
+  color: var(--pl-brass);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+.preloader__viewcube {
+  position: absolute;
+  top: clamp(22px, 4vw, 56px);
+  right: clamp(22px, 4vw, 56px);
+  width: 46px;
+  height: 46px;
+}
+@media (max-width: 640px) {
+  .preloader__viewcube {
+    display: none;
+  }
+  .preloader__statusbar {
+    bottom: calc(clamp(22px, 4vw, 56px) + 30px);
   }
 }
 
