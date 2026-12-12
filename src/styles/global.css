@@ -3425,14 +3425,24 @@ body::after {
 }
 .preloader__word {
   height: auto;
-  /* starts hidden; the Preloader timeline brings each word into focus */
+}
+/* both start hidden; the Preloader timeline brings them into focus */
+.preloader__word,
+.preloader__letter {
   opacity: 0;
   will-change: filter, opacity;
 }
-/* the second word sits exactly on top of the first */
-.preloader__word + .preloader__word {
+/* a letter-wide window over the ARCHITECTS image, laid on top of DABI */
+.preloader__letter {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+.preloader__letter img {
+  position: absolute;
+  top: 0;
+  max-width: none;
 }
 /* phones: narrower side gaps so the name stays readable */
 @media (max-width: 600px) {

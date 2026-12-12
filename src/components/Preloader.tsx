@@ -1,6 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { gsap, prefersReducedMotion } from '../lib/motion'
 
+// Width of the wordmark artwork, and the pixel columns in the gaps around each
+// letter of ARCHITECTS. Measure these again if the artwork is regenerated.
+const ART_WIDTH = 2865
+const LETTER_EDGES = [877, 1100, 1303, 1552, 1771, 1830, 2043, 2228, 2459, 2656, 2847]
+
 interface PreloaderProps {
   onDone: () => void
   onExitComplete?: () => void
@@ -24,8 +29,9 @@ export default function Preloader({ onDone, onExitComplete }: PreloaderProps) {
     const el = root.current
     if (!el) return
 
-    const words = el.querySelectorAll<HTMLElement>('.preloader__word')
-    const [dabi, architects] = words
+    const dabi = el.querySelector<HTMLElement>('.preloader__word')!
+    const letters = Array.from(el.querySelectorAll<HTMLElement>('.preloader__letter'))
+    const name = [dabi, ...letters]
 
     const finish = () => {
       el.style.display = 'none'
@@ -34,7 +40,7 @@ export default function Preloader({ onDone, onExitComplete }: PreloaderProps) {
 
     if (prefersReducedMotion()) {
       // no blur or lift: show the name briefly, then reveal the page
-      words.forEach((word) => (word.style.opacity = '1'))
+      name.forEach((part) => (part.style.opacity = '1'))
       const t = window.setTimeout(() => {
         doneRef.current()
         finish()
@@ -45,11 +51,11 @@ export default function Preloader({ onDone, onExitComplete }: PreloaderProps) {
     const tl = gsap.timeline({ delay: 0.1, onComplete: finish })
     const hidden = { opacity: 0, filter: 'blur(18px)' }
     const shown = { opacity: 1, filter: 'blur(0px)', ease: 'power2.out' }
-    // DABI fades into focus first, then ARCHITECTS follows
+    // DABI fades into focus first, then ARCHITECTS follows letter by letter
     tl.fromTo(dabi, hidden, { ...shown, duration: 1.2 })
-      .fromTo(architects, hidden, { ...shown, duration: 1.2 }, '-=0.3')
+      .fromTo(letters, hidden, { ...shown, duration: 0.6, stagger: 0.09 }, '-=0.3')
       // hold the sharp name for a moment, then clear it
-      .to(words, { opacity: 0, duration: 0.2, ease: 'power2.in' }, '+=0.6')
+      .to(name, { opacity: 0, duration: 0.2, ease: 'power2.in' }, '+=0.6')
       // the hero starts its own entrance as the shutters begin to open
       .add(() => doneRef.current())
       .to(el.querySelectorAll('.preloader__panel'), {
@@ -72,18 +78,31 @@ export default function Preloader({ onDone, onExitComplete }: PreloaderProps) {
         ))}
       </div>
       <div className="preloader__name">
-        {/* two same-sized layers, one word each, so they can arrive in turn */}
         <div className="preloader__wordmark">
-          {['dabi', 'architects'].map((word) => (
-            <img
-              key={word}
-              className="preloader__word"
-              src={`/images/brand/dabi-architects-wordmark-${word}.webp`}
-              alt={word}
-              width={2865}
-              height={356}
-            />
-          ))}
+          <img
+            className="preloader__word"
+            src="/images/brand/dabi-architects-wordmark-dabi.webp"
+            alt="Dabi"
+            width={ART_WIDTH}
+            height={356}
+          />
+          {/* ARCHITECTS: one window per letter onto the same image */}
+          {LETTER_EDGES.slice(0, -1).map((left, i) => {
+            const width = LETTER_EDGES[i + 1] - left
+            return (
+              <span
+                key={left}
+                className="preloader__letter"
+                style={{ left: `${(left / ART_WIDTH) * 100}%`, width: `${(width / ART_WIDTH) * 100}%` }}
+              >
+                <img
+                  src="/images/brand/dabi-architects-wordmark-architects.webp"
+                  alt=""
+                  style={{ left: `${(-left / width) * 100}%`, width: `${(ART_WIDTH / width) * 100}%` }}
+                />
+              </span>
+            )
+          })}
         </div>
       </div>
     </div>
