@@ -1,12 +1,13 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import SectionDivider from '../components/SectionDivider'
 import useScrollReveal from '../hooks/useScrollReveal'
 import useSectionDividers from '../hooks/useSectionDividers'
 import useImageFade from '../hooks/useImageFade'
 import useMobileGrayscale from '../hooks/useMobileGrayscale'
+import type { ProjectFilter, ProjectSummary } from '../types/project'
 
-const PROJECTS = [
+const PROJECTS: ProjectSummary[] = [
   { id: 'glass-pavilion', title: 'The Glass Pavilion', location: 'Sussex, UK', year: '2023', category: 'residential', image: '/images/index/glass-pavilion.webp' },
   { id: 'harbour-view-residence', title: 'Harbour View Residence', location: 'Cornwall, UK', year: '2021', category: 'residential', image: '/images/index/harbour-view-residence.webp' },
   { id: 'kensington-townhouse', title: 'Kensington Townhouse', location: 'London, UK', year: '2023', category: 'residential', image: '/images/index/kensington-townhouse.webp' },
@@ -28,7 +29,7 @@ const PROJECTS = [
 ]
 
 const PER_PAGE = 4
-const FILTERS = ['all', 'residential', 'commercial', 'restoration']
+const FILTERS: ProjectFilter[] = ['all', 'residential', 'commercial', 'restoration']
 
 const STATS = [
   { target: 120, suffix: '+', label: 'Projects Delivered' },
@@ -58,7 +59,7 @@ const TESTIMONIALS = [
 ]
 
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState('all')
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>('all')
   const [activePage, setActivePage] = useState(1)
 
   useScrollReveal()
@@ -123,15 +124,15 @@ export default function Projects() {
 
   // Counter animation for stats
   useEffect(() => {
-    const nums = document.querySelectorAll('.proj-stat__num[data-target]')
+    const nums = document.querySelectorAll<HTMLElement>('.proj-stat__num[data-target]')
     if (!nums.length) return
 
-    function animateNum(el) {
-      const target = parseInt(el.dataset.target)
+    function animateNum(el: HTMLElement) {
+      const target = parseInt(el.dataset.target ?? '0')
       const suffix = el.dataset.suffix || ''
       const duration = 1500
       const start = performance.now()
-      function step(now) {
+      function step(now: number) {
         const elapsed = now - start
         const progress = Math.min(elapsed / duration, 1)
         const eased = 1 - Math.pow(1 - progress, 3)
@@ -144,7 +145,7 @@ export default function Projects() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) animateNum(entry.target)
+          if (entry.isIntersecting) animateNum(entry.target as HTMLElement)
           else entry.target.textContent = '0'
         })
       },
@@ -160,7 +161,7 @@ export default function Projects() {
   const visible = filtered.slice(start, start + PER_PAGE)
   const visibleIds = new Set(visible.map((p) => p.id))
 
-  const handleFilter = useCallback((f) => {
+  const handleFilter = useCallback((f: ProjectFilter) => {
     setActiveFilter(f)
     setActivePage(1)
   }, [])
@@ -240,8 +241,8 @@ export default function Projects() {
                 onClick={() => activePage > 1 && setActivePage(activePage - 1)}
                 disabled={activePage === 1}
                 style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', background: 'transparent', border: 'none', color: activePage === 1 ? '#374151' : '#6b7280', cursor: activePage === 1 ? 'default' : 'none', transition: 'color 0.25s' }}
-                onMouseEnter={(e) => activePage > 1 && (e.target.style.color = '#fff')}
-                onMouseLeave={(e) => activePage > 1 && (e.target.style.color = '#6b7280')}
+                onMouseEnter={(e) => activePage > 1 && (e.currentTarget.style.color = '#fff')}
+                onMouseLeave={(e) => activePage > 1 && (e.currentTarget.style.color = '#6b7280')}
               >
                 <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>west</span> Prev
               </button>
@@ -251,8 +252,8 @@ export default function Projects() {
                     key={num}
                     onClick={() => setActivePage(num)}
                     style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', background: 'transparent', border: 'none', color: num === activePage ? '#fff' : '#4b5563', borderBottom: num === activePage ? '1px solid #fff' : 'none', paddingBottom: num === activePage ? '2px' : '0', cursor: 'none', transition: 'color 0.25s' }}
-                    onMouseEnter={(e) => num !== activePage && (e.target.style.color = '#fff')}
-                    onMouseLeave={(e) => num !== activePage && (e.target.style.color = '#4b5563')}
+                    onMouseEnter={(e) => num !== activePage && (e.currentTarget.style.color = '#fff')}
+                    onMouseLeave={(e) => num !== activePage && (e.currentTarget.style.color = '#4b5563')}
                   >
                     {String(num).padStart(2, '0')}
                   </button>
@@ -262,8 +263,8 @@ export default function Projects() {
                 onClick={() => activePage < totalPages && setActivePage(activePage + 1)}
                 disabled={activePage === totalPages}
                 style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', background: 'transparent', border: 'none', color: activePage === totalPages ? '#374151' : '#6b7280', cursor: activePage === totalPages ? 'default' : 'none', transition: 'color 0.25s' }}
-                onMouseEnter={(e) => activePage < totalPages && (e.target.style.color = '#fff')}
-                onMouseLeave={(e) => activePage < totalPages && (e.target.style.color = '#6b7280')}
+                onMouseEnter={(e) => activePage < totalPages && (e.currentTarget.style.color = '#fff')}
+                onMouseLeave={(e) => activePage < totalPages && (e.currentTarget.style.color = '#6b7280')}
               >
                 Next <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>east</span>
               </button>

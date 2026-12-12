@@ -1,14 +1,15 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import SectionDivider from '../components/SectionDivider'
 import useImageFade from '../hooks/useImageFade'
+import type { Project } from '../types/project'
 
 export default function ProjectDetail() {
   const [searchParams] = useSearchParams()
   const projectId = searchParams.get('id')
 
-  const [projects, setProjects] = useState([])
-  const [project, setProject] = useState(null)
+  const [projects, setProjects] = useState<Project[]>([])
+  const [project, setProject] = useState<Project | null>(null)
   const [idx, setIdx] = useState(0)
   const [currentSlide, setCurrentSlide] = useState(0)
   const [modalOpen, setModalOpen] = useState(false)
@@ -36,7 +37,7 @@ export default function ProjectDetail() {
   // Scroll reveal — re-run when project changes
   useEffect(() => {
     if (!project) return
-    const items = document.querySelectorAll('.reveal:not(.visible)')
+    const items = document.querySelectorAll<HTMLElement>('.reveal:not(.visible)')
     if (!items.length) return
 
     const observer = new IntersectionObserver(
@@ -51,7 +52,7 @@ export default function ProjectDetail() {
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     )
 
-    const grouped = {}
+    const grouped: Record<string, HTMLElement[]> = {}
     items.forEach((el) => {
       const parent = el.closest('section') || document.body
       const key = parent.id || parent.className || Math.random()
@@ -72,7 +73,7 @@ export default function ProjectDetail() {
   useEffect(() => {
     fetch('/data/projects.json')
       .then((res) => res.json())
-      .then((data) => {
+      .then((data: Project[]) => {
         // Prefix image paths with / if needed
         const fixed = data.map((p) => ({
           ...p,
@@ -104,7 +105,7 @@ export default function ProjectDetail() {
   // Gallery stacking shrink effect
   useEffect(() => {
     if (!project) return
-    const stackCards = document.querySelectorAll('.gallery-stack-card')
+    const stackCards = document.querySelectorAll<HTMLElement>('.gallery-stack-card')
     if (stackCards.length <= 1) return
 
     let ticking = false
@@ -146,21 +147,21 @@ export default function ProjectDetail() {
     })
   }, [project])
 
+  const closeModal = useCallback(() => {
+    setModalOpen(false)
+    document.body.style.overflow = ''
+  }, [])
+
   // Modal escape key
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') closeModal() }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeModal() }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [])
+  }, [closeModal])
 
   const openModal = useCallback(() => {
     setModalOpen(true)
     document.body.style.overflow = 'hidden'
-  }, [])
-
-  const closeModal = useCallback(() => {
-    setModalOpen(false)
-    document.body.style.overflow = ''
   }, [])
 
   if (!project) return null

@@ -5,6 +5,11 @@ import PreloaderPlan from './PreloaderPlan'
 const WORD_1 = 'DABI'
 const WORD_2 = 'ARCHITECTS'
 
+interface PreloaderProps {
+  onDone: () => void
+  onExitComplete?: () => void
+}
+
 /**
  * Entry sequence: the T-square beam sweeps down the sheet and "prints" the
  * drawing behind it (clip-reveal — the line-work is never fragmented).
@@ -12,12 +17,12 @@ const WORD_2 = 'ARCHITECTS'
  * brass rule draws beneath with a travelling glint. Sheet + text fade
  * together, then the vellum panels lift — nothing carries into the hero.
  */
-export default function Preloader({ onDone, onExitComplete }) {
-  const root = useRef(null)
-  const counter = useRef(null)
+export default function Preloader({ onDone, onExitComplete }: PreloaderProps) {
+  const root = useRef<HTMLDivElement>(null)
+  const counter = useRef<HTMLSpanElement>(null)
   const doneRef = useRef(onDone)
   const exitCompleteRef = useRef(onExitComplete)
-  const coords = useRef(null)
+  const coords = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     doneRef.current = onDone
@@ -29,7 +34,7 @@ export default function Preloader({ onDone, onExitComplete }) {
     const el = root.current
     if (!el) return
 
-    const setFromPointer = (clientX, clientY) => {
+    const setFromPointer = (clientX: number, clientY: number) => {
       const rect = el.getBoundingClientRect()
       const x = clientX - rect.left
       const y = clientY - rect.top
@@ -46,7 +51,7 @@ export default function Preloader({ onDone, onExitComplete }) {
     if (prefersReducedMotion()) return
 
     let raf = 0
-    const onMove = (e) => {
+    const onMove = (e: MouseEvent) => {
       if (raf) return
       raf = requestAnimationFrame(() => {
         raf = 0
@@ -67,7 +72,7 @@ export default function Preloader({ onDone, onExitComplete }) {
 
     const reduced = prefersReducedMotion()
     const revealRect = el.querySelector('#pl-reveal-rect')
-    const fades = el.querySelectorAll('.pl-fade')
+    const fades = el.querySelectorAll<HTMLElement>('.pl-fade')
     gsap.set(fades, { opacity: 0 })
 
     const showFinalState = () => {
@@ -92,6 +97,20 @@ export default function Preloader({ onDone, onExitComplete }) {
         exitCompleteRef.current?.()
       },
     })
+
+    const fadeGroup = (sel: string, pos: number, dur = 0.55) => {
+      el.querySelectorAll(sel).forEach((t) =>
+        tl.to(
+          t,
+          {
+            opacity: parseFloat(t.getAttribute('data-o') ?? '1'),
+            duration: dur,
+            ease: 'power2.out',
+          },
+          pos
+        )
+      )
+    }
 
     /* ---- the beam prints the drawing ---- */
     fadeGroup('[data-g="grid"]', 0, 0.6)
@@ -213,20 +232,6 @@ export default function Preloader({ onDone, onExitComplete }) {
         { yPercent: -100, duration: 1.0, stagger: 0.06 },
         '<0.1'
       )
-
-    function fadeGroup(sel, pos, dur = 0.55) {
-      el.querySelectorAll(sel).forEach((t) =>
-        tl.to(
-          t,
-          {
-            opacity: parseFloat(t.getAttribute('data-o') ?? '1'),
-            duration: dur,
-            ease: 'power2.out',
-          },
-          pos
-        )
-      )
-    }
 
     return () => {
       tl.kill()

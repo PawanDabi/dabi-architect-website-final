@@ -14,17 +14,6 @@ import ProjectDetail from './pages/ProjectDetail'
 import ProjectPictures from './pages/ProjectPictures'
 import Contact from './pages/Contact'
 
-// Placeholder pages — will be built one by one
-function Placeholder({ title }) {
-  return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(48px, 8vw, 100px)', fontWeight: 400 }}>
-        {title}
-      </h1>
-    </div>
-  )
-}
-
 export default function App() {
   const [navReady, setNavReady] = useState(false)
 

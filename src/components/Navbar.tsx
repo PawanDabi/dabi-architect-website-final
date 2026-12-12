@@ -1,11 +1,13 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
+  // Remember which page the menu was opened on, so navigating away closes it
+  const [menuOpenKey, setMenuOpenKey] = useState<string | null>(null)
+  const menuOpen = menuOpenKey === location.key
 
   useEffect(() => {
     let lastY = window.scrollY
@@ -26,23 +28,15 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close menu on route change
+  // Lock page scroll while the menu is open; released on route change
   useEffect(() => {
-    setMenuOpen(false)
-    document.body.style.overflow = ''
-    document.documentElement.style.overflow = ''
-  }, [location])
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    document.documentElement.style.overflow = menuOpen ? 'hidden' : ''
+  }, [menuOpen, location])
 
-  const toggleMenu = useCallback(() => {
-    setMenuOpen((prev) => {
-      const next = !prev
-      document.body.style.overflow = next ? 'hidden' : ''
-      document.documentElement.style.overflow = next ? 'hidden' : ''
-      return next
-    })
-  }, [])
+  const toggleMenu = () => setMenuOpenKey(menuOpen ? null : location.key)
 
-  const isActive = (path) => location.pathname === path
+  const isActive = (path: string) => location.pathname === path
 
   const navClass = `nav${scrolled ? ' scrolled' : ''}${hidden && !menuOpen ? ' nav--hidden' : ''}`
 

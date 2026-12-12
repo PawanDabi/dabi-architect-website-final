@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import SectionDivider from '../components/SectionDivider'
 import useScrollReveal from '../hooks/useScrollReveal'
-import useHeroReveal from '../hooks/useHeroReveal'
 import useSectionDividers from '../hooks/useSectionDividers'
 import useImageFade from '../hooks/useImageFade'
 import useMobileGrayscale from '../hooks/useMobileGrayscale'
@@ -103,7 +102,7 @@ const DELIVERABLES = [
 ]
 
 export default function Services() {
-  const [activeModal, setActiveModal] = useState(null)
+  const [activeModal, setActiveModal] = useState<string | null>(null)
 
   useScrollReveal()
   useSectionDividers()
@@ -142,7 +141,7 @@ export default function Services() {
     return () => observer.disconnect()
   }, [])
 
-  const openModal = useCallback((id) => {
+  const openModal = useCallback((id: string) => {
     setActiveModal(id)
     document.body.style.overflow = 'hidden'
   }, [])
@@ -153,7 +152,7 @@ export default function Services() {
   }, [])
 
   useEffect(() => {
-    const onKeyDown = (e) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeModal()
     }
     document.addEventListener('keydown', onKeyDown)

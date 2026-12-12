@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, type SubmitEvent } from 'react'
 import SectionDivider from '../components/SectionDivider'
 import useSectionDividers from '../hooks/useSectionDividers'
 
@@ -20,25 +20,25 @@ const CARDS = [
   { icon: 'map', label: 'Find Us', value: <><span style={{ color: 'var(--grey-300)' }}>Open in Google Maps →</span><p className="contact-card__note">Nearest tube: Goodge Street (Northern Line)</p></>, delay: '0.5s' },
 ]
 
-function BubbleText({ texts, startDelay }) {
-  const ref = useRef(null)
+function BubbleText({ texts, startDelay }: { texts: string[]; startDelay: number }) {
+  const ref = useRef<HTMLSpanElement>(null)
   useEffect(() => {
     const el = ref.current
     if (!el) return
     let textIdx = 0, charIdx = 0, isTyping = true
     let currentText = texts[0]
-    let timeoutId
+    let timeoutId: number
 
-    function run() {
+    const run = () => {
       if (isTyping) {
         charIdx++
         el.textContent = currentText.substring(0, charIdx)
         if (charIdx >= currentText.length) {
           isTyping = false
-          timeoutId = setTimeout(run, 2000)
+          timeoutId = window.setTimeout(run, 2000)
           return
         }
-        timeoutId = setTimeout(run, 60 + Math.random() * 40)
+        timeoutId = window.setTimeout(run, 60 + Math.random() * 40)
       } else {
         charIdx--
         el.textContent = currentText.substring(0, charIdx)
@@ -46,13 +46,13 @@ function BubbleText({ texts, startDelay }) {
           isTyping = true
           textIdx = (textIdx + 1) % texts.length
           currentText = texts[textIdx]
-          timeoutId = setTimeout(run, 800)
+          timeoutId = window.setTimeout(run, 800)
           return
         }
-        timeoutId = setTimeout(run, 30)
+        timeoutId = window.setTimeout(run, 30)
       }
     }
-    timeoutId = setTimeout(run, startDelay)
+    timeoutId = window.setTimeout(run, startDelay)
     return () => clearTimeout(timeoutId)
   }, [texts, startDelay])
 
@@ -81,10 +81,10 @@ export default function Contact() {
     return () => observer.disconnect()
   }, [])
 
-  const handleFormSubmit = useCallback((e) => {
+  const handleFormSubmit = useCallback((e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     setToastVisible(true)
-    e.target.reset()
+    e.currentTarget.reset()
     setTimeout(() => setToastVisible(false), 6000)
   }, [])
 

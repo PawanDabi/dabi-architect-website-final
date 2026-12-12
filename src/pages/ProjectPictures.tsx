@@ -2,8 +2,9 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import SectionDivider from '../components/SectionDivider'
 import useSectionDividers from '../hooks/useSectionDividers'
+import type { GalleryImage, Project } from '../types/project'
 
-const SECTIONS = [
+const SECTIONS: { id: string; label: string; images: GalleryImage[] }[] = [
   { id: 'exterior', label: 'Exterior', images: [
     { src: '/images/pictures/exterior/ext-1.webp', caption: 'Front Elevation' },
     { src: '/images/pictures/exterior/ext-2.webp', caption: 'Side Perspective' },
@@ -45,9 +46,9 @@ const SECTIONS = [
 export default function ProjectPictures() {
   const [searchParams] = useSearchParams()
   const projectId = searchParams.get('id') || 'glass-pavilion'
-  const [project, setProject] = useState(null)
+  const [project, setProject] = useState<Project | null>(null)
   const [activeTab, setActiveTab] = useState('exterior')
-  const tabsRef = useRef(null)
+  const tabsRef = useRef<HTMLDivElement>(null)
 
   useSectionDividers()
 
@@ -55,7 +56,7 @@ export default function ProjectPictures() {
   useEffect(() => {
     fetch('/data/projects.json')
       .then((res) => res.json())
-      .then((data) => {
+      .then((data: Project[]) => {
         const p = data.find((proj) => proj.id === projectId) || data[0]
         setProject({
           ...p,
@@ -116,7 +117,7 @@ export default function ProjectPictures() {
       if (!ticking) {
         requestAnimationFrame(() => {
           allStacks.forEach((stack) => {
-            const cards = stack.querySelectorAll('.pp-stack__card')
+            const cards = stack.querySelectorAll<HTMLElement>('.pp-stack__card')
             cards.forEach((card, i) => {
               if (i === cards.length - 1) return
               const nextCard = cards[i + 1]
@@ -140,7 +141,7 @@ export default function ProjectPictures() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [project])
 
-  const handleTabClick = (sectionId) => {
+  const handleTabClick = (sectionId: string) => {
     setActiveTab(sectionId)
     const section = document.getElementById('sec-' + sectionId)
     if (section) {

@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 export default function useImageFade() {
   useEffect(() => {
-    const images = document.querySelectorAll('img[loading="lazy"]')
+    const images = document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')
     images.forEach((img) => {
       // Skip images managed by slideshow/cycling systems
       if (img.closest('.abt-stack__img') || img.closest('.proj-detail-intro__img')) return

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 let done = false
-const listeners = new Set()
+const listeners = new Set<() => void>()
 
 export function setPreloaderDone() {
   done = true

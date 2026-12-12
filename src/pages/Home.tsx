@@ -7,8 +7,9 @@ import useSectionDividers from '../hooks/useSectionDividers'
 import useImageFade from '../hooks/useImageFade'
 import useMobileGrayscale from '../hooks/useMobileGrayscale'
 import { usePreloaderDone } from '../lib/preloader'
+import type { ProjectFilter, ProjectSummary } from '../types/project'
 
-const PROJECTS = [
+const PROJECTS: ProjectSummary[] = [
   { id: 'glass-pavilion', title: 'The Glass Pavilion', location: 'Sussex, UK', year: '2023', category: 'residential', image: '/images/index/glass-pavilion.webp' },
   { id: 'harbour-view-residence', title: 'Harbour View Residence', location: 'Cornwall, UK', year: '2021', category: 'residential', image: '/images/index/harbour-view-residence.webp' },
   { id: 'kensington-townhouse', title: 'Kensington Townhouse', location: 'London, UK', year: '2023', category: 'residential', image: '/images/index/kensington-townhouse.webp' },
@@ -30,12 +31,12 @@ const PROJECTS = [
 ]
 
 const PER_PAGE = 4
-const FILTERS = ['all', 'residential', 'commercial', 'restoration']
+const FILTERS: ProjectFilter[] = ['all', 'residential', 'commercial', 'restoration']
 
 export default function Home() {
-  const [activeFilter, setActiveFilter] = useState('all')
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>('all')
   const [activePage, setActivePage] = useState(1)
-  const philoImgsRef = useRef([])
+  const philoImgsRef = useRef<(HTMLImageElement | null)[]>([])
   const preloaded = usePreloaderDone()
 
   useScrollReveal()
@@ -89,8 +90,8 @@ export default function Home() {
 
   // Philosophy equal height
   useEffect(() => {
-    const textA = document.querySelector('.philo-cell--text-a')
-    const textB = document.querySelector('.philo-cell--text-b')
+    const textA = document.querySelector<HTMLElement>('.philo-cell--text-a')
+    const textB = document.querySelector<HTMLElement>('.philo-cell--text-b')
     if (!textA || !textB) return
 
     const sync = () => {
@@ -116,7 +117,7 @@ export default function Home() {
   const visible = filtered.slice(start, start + PER_PAGE)
   const visibleIds = new Set(visible.map((p) => p.id))
 
-  const handleFilter = useCallback((f) => {
+  const handleFilter = useCallback((f: ProjectFilter) => {
     setActiveFilter(f)
     setActivePage(1)
   }, [])
@@ -175,7 +176,7 @@ export default function Home() {
 
           <div className="philo-cell philo-cell--img-a reveal">
             <img
-              ref={(el) => (philoImgsRef.current[0] = el)}
+              ref={(el) => { philoImgsRef.current[0] = el }}
               src="/images/index/architectural-space-study.webp"
               alt="Architectural space study"
               loading="lazy"
@@ -184,7 +185,7 @@ export default function Home() {
 
           <div className="philo-cell philo-cell--img-b reveal">
             <img
-              ref={(el) => (philoImgsRef.current[1] = el)}
+              ref={(el) => { philoImgsRef.current[1] = el }}
               src="/images/index/built-work-exterior.webp"
               alt="Built work exterior"
               loading="lazy"
@@ -236,10 +237,8 @@ export default function Home() {
           </div>
 
           <div className="home-projects__grid" id="worksGrid">
-            {PROJECTS.map((project, i) => {
+            {PROJECTS.map((project) => {
               const isVisible = visibleIds.has(project.id)
-              const visibleIndex = visible.findIndex((p) => p.id === project.id)
-              const stagger = visibleIndex % 3 === 1
 
               return (
                 <div
@@ -298,8 +297,8 @@ export default function Home() {
                   cursor: activePage === 1 ? 'default' : 'none',
                   transition: 'color 0.25s',
                 }}
-                onMouseEnter={(e) => activePage > 1 && (e.target.style.color = '#fff')}
-                onMouseLeave={(e) => activePage > 1 && (e.target.style.color = '#6b7280')}
+                onMouseEnter={(e) => activePage > 1 && (e.currentTarget.style.color = '#fff')}
+                onMouseLeave={(e) => activePage > 1 && (e.currentTarget.style.color = '#6b7280')}
               >
                 <span className="material-symbols-outlined" style={{ fontSize: '14px', verticalAlign: 'middle' }}>west</span>
                 Prev
@@ -318,8 +317,8 @@ export default function Home() {
                       paddingBottom: num === activePage ? '2px' : '0',
                       cursor: 'none', transition: 'color 0.25s',
                     }}
-                    onMouseEnter={(e) => num !== activePage && (e.target.style.color = '#fff')}
-                    onMouseLeave={(e) => num !== activePage && (e.target.style.color = '#4b5563')}
+                    onMouseEnter={(e) => num !== activePage && (e.currentTarget.style.color = '#fff')}
+                    onMouseLeave={(e) => num !== activePage && (e.currentTarget.style.color = '#4b5563')}
                   >
                     {String(num).padStart(2, '0')}
                   </button>
@@ -337,8 +336,8 @@ export default function Home() {
                   cursor: activePage === totalPages ? 'default' : 'none',
                   transition: 'color 0.25s',
                 }}
-                onMouseEnter={(e) => activePage < totalPages && (e.target.style.color = '#fff')}
-                onMouseLeave={(e) => activePage < totalPages && (e.target.style.color = '#6b7280')}
+                onMouseEnter={(e) => activePage < totalPages && (e.currentTarget.style.color = '#fff')}
+                onMouseLeave={(e) => activePage < totalPages && (e.currentTarget.style.color = '#6b7280')}
               >
                 Next
                 <span className="material-symbols-outlined" style={{ fontSize: '14px', verticalAlign: 'middle' }}>east</span>

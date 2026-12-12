@@ -10,13 +10,13 @@ export default function useMobileGrayscale() {
       '.svc-row__img',
     ]
 
-    const els = []
+    const els: Element[] = []
     selectors.forEach((sel) => {
       document.querySelectorAll(sel).forEach((el) => els.push(el))
     })
     if (!els.length) return
 
-    const handlers = []
+    const handlers: { el: Element; enter: () => void; leave: () => void }[] = []
     els.forEach((el) => {
       const enter = () => el.classList.add('touch-active')
       const leave = () => el.classList.remove('touch-active')

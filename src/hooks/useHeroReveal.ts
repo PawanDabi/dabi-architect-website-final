@@ -44,7 +44,7 @@ export default function useHeroReveal(started = true) {
       if (lines.length) {
         tl.fromTo(
           lines,
-          { y: (i, target) => target.getBoundingClientRect().height * 1.15 },
+          { y: (_i: number, target: Element) => target.getBoundingClientRect().height * 1.15 },
           { y: 0, duration: 1.15, stagger: 0.1 },
           0.35
         )
