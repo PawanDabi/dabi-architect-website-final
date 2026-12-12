@@ -24,7 +24,8 @@ export default function Preloader({ onDone, onExitComplete }: PreloaderProps) {
     const el = root.current
     if (!el) return
 
-    const name = el.querySelector<HTMLElement>('.preloader__name')
+    const words = el.querySelectorAll<HTMLElement>('.preloader__word')
+    const [dabi, architects] = words
 
     const finish = () => {
       el.style.display = 'none'
@@ -33,7 +34,7 @@ export default function Preloader({ onDone, onExitComplete }: PreloaderProps) {
 
     if (prefersReducedMotion()) {
       // no blur or lift: show the name briefly, then reveal the page
-      if (name) name.style.opacity = '1'
+      words.forEach((word) => (word.style.opacity = '1'))
       const t = window.setTimeout(() => {
         doneRef.current()
         finish()
@@ -42,13 +43,13 @@ export default function Preloader({ onDone, onExitComplete }: PreloaderProps) {
     }
 
     const tl = gsap.timeline({ delay: 0.1, onComplete: finish })
-    tl.fromTo(
-      name,
-      { opacity: 0, filter: 'blur(18px)' },
-      { opacity: 1, filter: 'blur(0px)', duration: 1.6, ease: 'power2.out' }
-    )
+    const hidden = { opacity: 0, filter: 'blur(18px)' }
+    const shown = { opacity: 1, filter: 'blur(0px)', ease: 'power2.out' }
+    // DABI fades into focus first, then ARCHITECTS follows
+    tl.fromTo(dabi, hidden, { ...shown, duration: 1.2 })
+      .fromTo(architects, hidden, { ...shown, duration: 1.2 }, '-=0.3')
       // hold the sharp name for a moment, then clear it
-      .to(name, { opacity: 0, duration: 0.2, ease: 'power2.in' }, '+=0.6')
+      .to(words, { opacity: 0, duration: 0.2, ease: 'power2.in' }, '+=0.6')
       // the hero starts its own entrance as the shutters begin to open
       .add(() => doneRef.current())
       .to(el.querySelectorAll('.preloader__panel'), {
@@ -71,12 +72,19 @@ export default function Preloader({ onDone, onExitComplete }: PreloaderProps) {
         ))}
       </div>
       <div className="preloader__name">
-        <img
-          src="/images/brand/dabi-architects-wordmark.webp"
-          alt="Dabi Architects"
-          width={2865}
-          height={356}
-        />
+        {/* two same-sized layers, one word each, so they can arrive in turn */}
+        <div className="preloader__wordmark">
+          {['dabi', 'architects'].map((word) => (
+            <img
+              key={word}
+              className="preloader__word"
+              src={`/images/brand/dabi-architects-wordmark-${word}.webp`}
+              alt={word}
+              width={2865}
+              height={356}
+            />
+          ))}
+        </div>
       </div>
     </div>
   )
