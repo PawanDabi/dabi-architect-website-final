@@ -7,28 +7,9 @@ import useSectionDividers from '../hooks/useSectionDividers'
 import useImageFade from '../hooks/useImageFade'
 import useMobileGrayscale from '../hooks/useMobileGrayscale'
 import { usePreloaderDone } from '../lib/preloader'
-import type { ProjectFilter, ProjectSummary } from '../types/project'
+import { PROJECT_CARDS as PROJECTS } from '../data/projects'
+import type { ProjectFilter } from '../types/project'
 
-const PROJECTS: ProjectSummary[] = [
-  { id: 'glass-pavilion', title: 'The Glass Pavilion', location: 'Sussex, UK', year: '2023', category: 'residential', image: '/images/index/glass-pavilion.webp' },
-  { id: 'harbour-view-residence', title: 'Harbour View Residence', location: 'Cornwall, UK', year: '2021', category: 'residential', image: '/images/index/harbour-view-residence.webp' },
-  { id: 'kensington-townhouse', title: 'Kensington Townhouse', location: 'London, UK', year: '2023', category: 'residential', image: '/images/index/kensington-townhouse.webp' },
-  { id: 'lakeside-retreat', title: 'The Lakeside Retreat', location: 'Lake District, UK', year: '2022', category: 'residential', image: '/images/index/lakeside-retreat.webp' },
-  { id: 'whitfield-mews', title: 'Whitfield Mews', location: 'Notting Hill, UK', year: '2022', category: 'residential', image: '/images/index/whitfield-mews.webp' },
-  { id: 'clifftop-house', title: 'Clifftop House', location: 'Dorset, UK', year: '2020', category: 'residential', image: '/images/index/clifftop-house.webp' },
-  { id: 'birch-grove-residence', title: 'Birch Grove Residence', location: 'Surrey, UK', year: '2019', category: 'residential', image: '/images/index/birch-grove-residence.webp' },
-  { id: 'meridian-house', title: 'Meridian House', location: 'London, UK', year: '2022', category: 'commercial', image: '/images/index/meridian-house.webp' },
-  { id: 'atrium-gallery', title: 'The Atrium Gallery', location: 'Edinburgh, UK', year: '2021', category: 'commercial', image: '/images/index/atrium-gallery.webp' },
-  { id: 'clerkenwell-studios', title: 'Clerkenwell Studios', location: 'London, UK', year: '2023', category: 'commercial', image: '/images/index/clerkenwell-studios.webp' },
-  { id: 'southwark-pavilion', title: 'Southwark Pavilion', location: 'London, UK', year: '2021', category: 'commercial', image: '/images/index/southwark-pavilion.webp' },
-  { id: 'wharf-exchange', title: 'The Wharf Exchange', location: 'Bristol, UK', year: '2020', category: 'commercial', image: '/images/index/wharf-exchange.webp' },
-  { id: 'mill-conversion', title: 'The Mill Conversion', location: 'Yorkshire, UK', year: '2022', category: 'restoration', image: '/images/index/mill-conversion.webp' },
-  { id: 'stonebridge-manor', title: 'Stonebridge Manor', location: 'Cotswolds, UK', year: '2020', category: 'restoration', image: '/images/index/stonebridge-manor.webp' },
-  { id: 'aldgate-chapel', title: 'Aldgate Chapel', location: 'London, UK', year: '2021', category: 'restoration', image: '/images/index/aldgate-chapel.webp' },
-  { id: 'hebden-hall', title: 'Hebden Hall', location: 'West Yorkshire, UK', year: '2019', category: 'restoration', image: '/images/index/hebden-hall.webp' },
-  { id: 'the-granary', title: 'The Granary', location: 'Norfolk, UK', year: '2022', category: 'restoration', image: '/images/index/the-granary.webp' },
-  { id: 'garrison-barracks', title: 'Garrison Barracks', location: 'Portsmouth, UK', year: '2020', category: 'restoration', image: '/images/index/garrison-barracks.webp' },
-]
 
 const PER_PAGE = 4
 const FILTERS: ProjectFilter[] = ['all', 'residential', 'commercial', 'restoration']
@@ -266,8 +247,8 @@ export default function Home() {
                         <h3 style={{ fontSize: '14px', fontWeight: 300, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#fff' }}>
                           {project.title}
                         </h3>
-                        <p style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '4px' }}>
-                          {project.location} &bull; {project.year}
+                        <p style={{ fontSize: '12px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '4px' }}>
+                          {[project.location, project.year].filter(Boolean).join(' • ')}
                         </p>
                       </div>
                       <span

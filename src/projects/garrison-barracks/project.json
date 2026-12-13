@@ -1,0 +1,60 @@
+{
+  "order": 180,
+  "title": "Garrison Barracks",
+  "category": "restoration",
+  "location": "Portsmouth, UK",
+  "year": "2020",
+  "client": "Ministry of Defence / English Heritage",
+  "area": "2,100 m²",
+  "status": "Completed",
+  "services": "Architecture, Conservation Management, Accessibility Design",
+  "description": "The adaptive reuse of a Napoleonic-era garrison barracks as a museum and visitor centre for Portsmouth’s naval heritage. The building’s austere military character — thick stone walls, iron-barred windows, parade-ground symmetry — was preserved as the primary exhibit.",
+  "whatWeDid": "We designed a museum experience that uses the building itself as the main artefact. New interventions are minimal and reversible — freestanding display cases, suspended lighting rigs, and a glass-floored mezzanine that reveals the original flagstone floor beneath. Full wheelchair accessibility was achieved without altering any historic fabric.",
+  "approach": "Our approach combined deep site analysis with close client collaboration, ensuring every decision — from structural strategy to material selection — was guided by the project's unique context. The result is a space that feels both inevitable and quietly remarkable.",
+  "materials": [
+    "Retained Portland stone walls",
+    "Glass mezzanine floor",
+    "Blackened steel display cases",
+    "Restored iron window bars",
+    "Flagstone conservation"
+  ],
+  "technicalSpecs": {
+    "Structure": "Retained Napoleonic masonry, new steel mezzanine",
+    "Glazing": "Conservation rooflights with UV filtering",
+    "Heating": "Conservation-grade climate control system",
+    "Insulation": "Roof-level insulation only",
+    "Sustainability": "100% reversible interventions",
+    "Completion": "20 months construction"
+  },
+  "plotSize": "Available on request",
+  "floors": "2 storeys",
+  "budgetRange": "Available on request",
+  "teamSize": "4–6 specialists",
+  "samplePhotos": true,
+  "gallery": [
+    {
+      "photo": "south-elevation-exterior.webp",
+      "caption": "Barracks parade front"
+    },
+    {
+      "photo": "living-space-interior.webp",
+      "caption": "Museum gallery"
+    },
+    {
+      "photo": "garden-terrace-landscape.webp",
+      "caption": "Parade ground"
+    },
+    {
+      "photo": "bedroom-garden-view.webp",
+      "caption": "Glass mezzanine"
+    },
+    {
+      "photo": "north-facade-dusk.webp",
+      "caption": "Stone wall detail"
+    },
+    {
+      "photo": "aerial-site-landscape.webp",
+      "caption": "Garrison aerial"
+    }
+  ]
+}

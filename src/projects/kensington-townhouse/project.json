@@ -1,0 +1,60 @@
+{
+  "order": 30,
+  "title": "Kensington Townhouse",
+  "category": "residential",
+  "location": "Indore, UK",
+  "year": "2023",
+  "client": "Private Client",
+  "area": "560 m²",
+  "status": "Completed",
+  "services": "Architecture, Interior Architecture, Joinery Design",
+  "description": "A full renovation of a Grade II-listed Georgian townhouse in one of London’s most prestigious streets. The project demanded a dialogue between historical preservation and contemporary living — respecting every original detail while quietly introducing modern comfort.",
+  "whatWeDid": "We stripped the building back to its bones, restoring original plasterwork, cornicing, and timber floors. A new rear extension in bronze-clad glass provides a dramatic contemporary contrast. Bespoke joinery throughout unifies the old and the new.",
+  "approach": "Our approach combined deep site analysis with close client collaboration, ensuring every decision — from structural strategy to material selection — was guided by the project's unique context. The result is a space that feels both inevitable and quietly remarkable.",
+  "materials": [
+    "Restored Georgian plasterwork",
+    "Bronze-clad glass extension",
+    "Reclaimed English oak",
+    "Carrara marble",
+    "Hand-forged ironmongery"
+  ],
+  "technicalSpecs": {
+    "Structure": "Load-bearing masonry with steel reinforcement",
+    "Glazing": "Slim-profile double-glazed steel frames",
+    "Heating": "Discreet radiator system with smart zoning",
+    "Insulation": "Internal wall insulation (heritage-compatible)",
+    "Sustainability": "EPC rating improved from F to B",
+    "Completion": "22 months construction"
+  },
+  "plotSize": "Available on request",
+  "floors": "2 storeys",
+  "budgetRange": "Available on request",
+  "teamSize": "4–6 specialists",
+  "samplePhotos": true,
+  "gallery": [
+    {
+      "photo": "living-space-interior.webp",
+      "caption": "Restored drawing room"
+    },
+    {
+      "photo": "south-elevation-exterior.webp",
+      "caption": "Front elevation"
+    },
+    {
+      "photo": "garden-terrace-landscape.webp",
+      "caption": "Rear garden extension"
+    },
+    {
+      "photo": "bedroom-garden-view.webp",
+      "caption": "Principal bedroom"
+    },
+    {
+      "photo": "north-facade-dusk.webp",
+      "caption": "Bronze extension at dusk"
+    },
+    {
+      "photo": "aerial-site-landscape.webp",
+      "caption": "Rear courtyard from above"
+    }
+  ]
+}

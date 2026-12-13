@@ -1,0 +1,60 @@
+{
+  "order": 120,
+  "title": "The Wharf Exchange",
+  "category": "commercial",
+  "location": "Bristol, UK",
+  "year": "2020",
+  "client": "Harbourside Developments",
+  "area": "3,200 m²",
+  "status": "Completed",
+  "services": "Architecture, Urban Design, Interior Design",
+  "description": "A mixed-use development on Bristol’s historic harbourside, combining co-working spaces, a ground-floor food hall, and a public rooftop garden. The building mediates between the industrial heritage of the docks and the contemporary energy of the city.",
+  "whatWeDid": "We designed a building that steps back as it rises, creating generous terraces at each level. The ground floor is entirely public, with the food hall opening directly onto the quayside. Upper floors offer flexible co-working spaces with harbour views.",
+  "approach": "Our approach combined deep site analysis with close client collaboration, ensuring every decision — from structural strategy to material selection — was guided by the project's unique context. The result is a space that feels both inevitable and quietly remarkable.",
+  "materials": [
+    "Handmade brick (dock-red blend)",
+    "Weathered brass panels",
+    "Precast concrete frames",
+    "Reclaimed timber decking",
+    "Planted terraces"
+  ],
+  "technicalSpecs": {
+    "Structure": "Concrete frame with precast facade",
+    "Glazing": "Full-height aluminium curtain wall",
+    "Heating": "District heating connection with local top-up",
+    "Insulation": "Mineral wool cavity insulation",
+    "Sustainability": "BREEAM Excellent, 30% biodiverse roof",
+    "Completion": "22 months construction"
+  },
+  "plotSize": "Available on request",
+  "floors": "2 storeys",
+  "budgetRange": "Available on request",
+  "teamSize": "4–6 specialists",
+  "samplePhotos": true,
+  "gallery": [
+    {
+      "photo": "south-elevation-exterior.webp",
+      "caption": "Harbourside elevation"
+    },
+    {
+      "photo": "living-space-interior.webp",
+      "caption": "Food hall interior"
+    },
+    {
+      "photo": "garden-terrace-landscape.webp",
+      "caption": "Rooftop garden"
+    },
+    {
+      "photo": "bedroom-garden-view.webp",
+      "caption": "Co-working floor"
+    },
+    {
+      "photo": "north-facade-dusk.webp",
+      "caption": "Quayside at evening"
+    },
+    {
+      "photo": "aerial-site-landscape.webp",
+      "caption": "Harbourside aerial"
+    }
+  ]
+}

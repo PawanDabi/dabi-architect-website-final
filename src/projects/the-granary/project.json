@@ -1,0 +1,60 @@
+{
+  "order": 170,
+  "title": "The Granary",
+  "category": "restoration",
+  "location": "Norfolk, UK",
+  "year": "2022",
+  "client": "Private Client",
+  "area": "240 m²",
+  "status": "Completed",
+  "services": "Architecture, Structural Conservation",
+  "description": "The conversion of a 19th-century agricultural granary into a weekend retreat. The barn’s honest timber structure — massive oak posts and beams darkened by centuries of grain dust — became the defining element of the interior.",
+  "whatWeDid": "We inserted a minimal intervention: a concrete floor slab, a freestanding kitchen and bathroom block, and full-height glazing at each gable end. The oak frame was cleaned and repaired but left otherwise untouched. The building speaks for itself.",
+  "approach": "Our approach combined deep site analysis with close client collaboration, ensuring every decision — from structural strategy to material selection — was guided by the project's unique context. The result is a space that feels both inevitable and quietly remarkable.",
+  "materials": [
+    "Existing oak timber frame",
+    "Board-marked concrete",
+    "Cor-Ten steel gable frames",
+    "Lime-washed brick infill",
+    "Raw linen curtains"
+  ],
+  "technicalSpecs": {
+    "Structure": "Retained oak frame with localised spliced repairs",
+    "Glazing": "Full-height gable glazing in Cor-Ten steel frames",
+    "Heating": "Wood-burning stove with underfloor backup",
+    "Insulation": "Roof-level natural insulation between rafters",
+    "Sustainability": "Minimal intervention philosophy",
+    "Completion": "9 months construction"
+  },
+  "plotSize": "Available on request",
+  "floors": "2 storeys",
+  "budgetRange": "Available on request",
+  "teamSize": "4–6 specialists",
+  "samplePhotos": true,
+  "gallery": [
+    {
+      "photo": "south-elevation-exterior.webp",
+      "caption": "Granary in landscape"
+    },
+    {
+      "photo": "living-space-interior.webp",
+      "caption": "Oak frame interior"
+    },
+    {
+      "photo": "garden-terrace-landscape.webp",
+      "caption": "Gable glazing"
+    },
+    {
+      "photo": "bedroom-garden-view.webp",
+      "caption": "Sleeping loft"
+    },
+    {
+      "photo": "north-facade-dusk.webp",
+      "caption": "Evening glow"
+    },
+    {
+      "photo": "aerial-site-landscape.webp",
+      "caption": "Norfolk farmland aerial"
+    }
+  ]
+}

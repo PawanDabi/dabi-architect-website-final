@@ -1,0 +1,60 @@
+{
+  "order": 130,
+  "title": "The Mill Conversion",
+  "category": "restoration",
+  "location": "Yorkshire, UK",
+  "year": "2022",
+  "client": "Heritage Housing Trust",
+  "area": "1,200 m²",
+  "status": "Completed",
+  "services": "Architecture, Heritage Consultation, Structural Repair",
+  "description": "The conversion of a Grade II*-listed Georgian textile mill into eight residential apartments. The project required the delicate balance of preserving 200 years of industrial patina while creating warm, contemporary homes within the massive stone walls.",
+  "whatWeDid": "We retained the original stone walls, cast-iron columns, and timber king-post trusses, inserting new living spaces as freestanding elements within the shell. Each apartment has a unique character defined by its position in the mill — from double-height loom floors to intimate attic spaces beneath the roof trusses.",
+  "approach": "Our approach combined deep site analysis with close client collaboration, ensuring every decision — from structural strategy to material selection — was guided by the project's unique context. The result is a space that feels both inevitable and quietly remarkable.",
+  "materials": [
+    "Retained Yorkshire stone",
+    "Restored cast-iron columns",
+    "Reclaimed mill timber",
+    "Lime mortar repointing",
+    "Hand-finished plaster"
+  ],
+  "technicalSpecs": {
+    "Structure": "Retained masonry with structural timber repairs",
+    "Glazing": "Conservation-grade slim double glazing",
+    "Heating": "Communal biomass boiler with individual metering",
+    "Insulation": "Breathable internal wall insulation",
+    "Sustainability": "Adaptive reuse, 90% structure retained",
+    "Completion": "26 months construction"
+  },
+  "plotSize": "Available on request",
+  "floors": "2 storeys",
+  "budgetRange": "Available on request",
+  "teamSize": "4–6 specialists",
+  "samplePhotos": true,
+  "gallery": [
+    {
+      "photo": "south-elevation-exterior.webp",
+      "caption": "Mill exterior restored"
+    },
+    {
+      "photo": "living-space-interior.webp",
+      "caption": "Loom floor apartment"
+    },
+    {
+      "photo": "garden-terrace-landscape.webp",
+      "caption": "Mill courtyard"
+    },
+    {
+      "photo": "bedroom-garden-view.webp",
+      "caption": "Attic apartment"
+    },
+    {
+      "photo": "north-facade-dusk.webp",
+      "caption": "Cast-iron columns detail"
+    },
+    {
+      "photo": "aerial-site-landscape.webp",
+      "caption": "Valley setting aerial"
+    }
+  ]
+}

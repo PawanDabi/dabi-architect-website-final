@@ -1,0 +1,25 @@
+{
+  "order": 5,
+  "title": "",
+  "category": "commercial",
+  "location": "",
+  "year": "",
+  "client": "",
+  "area": "",
+  "status": "",
+  "services": "",
+  "description": "",
+  "whatWeDid": "",
+  "approach": "",
+  "materials": [],
+  "technicalSpecs": {
+    "Structure": "",
+    "Glazing": "",
+    "Completion": "",
+    "Sustainability": ""
+  },
+  "plotSize": "",
+  "floors": "",
+  "budgetRange": "",
+  "teamSize": ""
+}

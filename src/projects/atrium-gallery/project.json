@@ -1,0 +1,60 @@
+{
+  "order": 90,
+  "title": "The Atrium Gallery",
+  "category": "commercial",
+  "location": "Edinburgh, UK",
+  "year": "2021",
+  "client": "Scottish Arts Foundation",
+  "area": "1,800 m²",
+  "status": "Completed",
+  "services": "Architecture, Exhibition Design, Lighting Design",
+  "description": "A new contemporary art gallery inserted into a former Victorian warehouse in Edinburgh’s Old Town. The centrepiece is a four-storey atrium carved from the heart of the building, bringing daylight deep into galleries that were once windowless storage vaults.",
+  "whatWeDid": "We retained the massive sandstone walls and cast-iron columns while removing internal floors to create the central atrium. New concrete gallery floors cantilever from the existing walls. A rooftop extension in blackened timber houses a café with views to Arthur’s Seat.",
+  "approach": "Our approach combined deep site analysis with close client collaboration, ensuring every decision — from structural strategy to material selection — was guided by the project's unique context. The result is a space that feels both inevitable and quietly remarkable.",
+  "materials": [
+    "Retained Victorian sandstone",
+    "Cast-iron columns",
+    "Board-marked concrete",
+    "Blackened timber cladding",
+    "Museum-grade LED lighting"
+  ],
+  "technicalSpecs": {
+    "Structure": "Retained masonry with new concrete insertions",
+    "Glazing": "Rooftop skylight with UV-filtering laminated glass",
+    "Heating": "Displacement ventilation with precise humidity control",
+    "Insulation": "Internal insulation to existing walls",
+    "Sustainability": "Adaptive reuse of 85% of existing structure",
+    "Completion": "24 months construction"
+  },
+  "plotSize": "Available on request",
+  "floors": "2 storeys",
+  "budgetRange": "Available on request",
+  "teamSize": "4–6 specialists",
+  "samplePhotos": true,
+  "gallery": [
+    {
+      "photo": "living-space-interior.webp",
+      "caption": "Central atrium"
+    },
+    {
+      "photo": "south-elevation-exterior.webp",
+      "caption": "Warehouse entrance"
+    },
+    {
+      "photo": "garden-terrace-landscape.webp",
+      "caption": "Gallery interior"
+    },
+    {
+      "photo": "bedroom-garden-view.webp",
+      "caption": "Rooftop café"
+    },
+    {
+      "photo": "north-facade-dusk.webp",
+      "caption": "Atrium skylight"
+    },
+    {
+      "photo": "aerial-site-landscape.webp",
+      "caption": "Old Town context"
+    }
+  ]
+}

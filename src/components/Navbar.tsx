@@ -1,13 +1,31 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { gsap, prefersReducedMotion } from '../lib/motion'
+import { lockupParts, revealLockup } from '../lib/lockup'
+import BrandLockup from './BrandLockup'
 
 export default function Navbar() {
+  const logo = useRef<HTMLDivElement>(null)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const location = useLocation()
   // Remember which page the menu was opened on, so navigating away closes it
   const [menuOpenKey, setMenuOpenKey] = useState<string | null>(null)
   const menuOpen = menuOpenKey === location.key
+
+  // The navbar mounts once, as the intro ends: play the same entrance here
+  useEffect(() => {
+    const el = logo.current
+    if (!el) return
+    if (prefersReducedMotion()) {
+      lockupParts(el).forEach((part) => (part.style.opacity = '1'))
+      return
+    }
+    const tl = revealLockup(gsap.timeline(), el)
+    return () => {
+      tl.kill()
+    }
+  }, [])
 
   useEffect(() => {
     let lastY = window.scrollY
@@ -43,8 +61,10 @@ export default function Navbar() {
   return (
     <>
       <nav className={navClass} id="nav">
-        <div className="nav__logo">
-          <Link to="/">Dabi Architects<span>Creating Spaces Where Life Thrives</span></Link>
+        <div className="nav__logo" ref={logo}>
+          <Link to="/" aria-label="Dabi Architects. Beyond Form. Into Living.">
+            <BrandLockup small />
+          </Link>
         </div>
         <button
           className={`nav__toggle${menuOpen ? ' open' : ''}`}

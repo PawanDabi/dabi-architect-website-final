@@ -241,7 +241,7 @@ export default function Contact() {
       <div className={`enq-toast${toastVisible ? ' visible' : ''}`}>
         <span className="material-symbols-outlined enq-toast__icon">mark_email_read</span>
         <p className="enq-toast__text">Thank you. Our team typically reviews and responds to new enquiries within 24–48 hours.</p>
-        <button className="sf-submit__btn" style={{ padding: '10px 24px', fontSize: '10px' }} onClick={() => setToastVisible(false)}>Close</button>
+        <button className="sf-submit__btn" style={{ padding: '10px 24px', fontSize: '12px' }} onClick={() => setToastVisible(false)}>Close</button>
       </div>
     </>
   )

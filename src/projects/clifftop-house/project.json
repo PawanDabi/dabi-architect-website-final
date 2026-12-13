@@ -1,0 +1,60 @@
+{
+  "order": 60,
+  "title": "Clifftop House",
+  "category": "residential",
+  "location": "Dorset, UK",
+  "year": "2020",
+  "client": "Private Residence",
+  "area": "350 m²",
+  "status": "Completed",
+  "services": "Architecture, Landscape, Structural Engineering Coordination",
+  "description": "Built on an exposed clifftop site overlooking the Jurassic Coast, this house is a study in resilience and restraint. The cantilevered concrete form appears to hover above the chalk headland, its weathering steel skin designed to patina over decades.",
+  "whatWeDid": "The extreme coastal conditions demanded rigorous engineering collaboration. We designed the building to withstand 100mph winds while maintaining expansive glazing toward the sea. A sheltered courtyard provides calm outdoor space even in storms.",
+  "approach": "Our approach combined deep site analysis with close client collaboration, ensuring every decision — from structural strategy to material selection — was guided by the project's unique context. The result is a space that feels both inevitable and quietly remarkable.",
+  "materials": [
+    "Cor-Ten weathering steel",
+    "In-situ concrete",
+    "Toughened laminated glass",
+    "Portland stone",
+    "Marine-grade stainless steel"
+  ],
+  "technicalSpecs": {
+    "Structure": "Reinforced concrete cantilever with steel bracing",
+    "Glazing": "Laminated storm-rated glass with heated edges",
+    "Heating": "Ground-source heat pump",
+    "Insulation": "External wall insulation system",
+    "Sustainability": "Designed for 100-year lifespan",
+    "Completion": "20 months construction"
+  },
+  "plotSize": "Available on request",
+  "floors": "2 storeys",
+  "budgetRange": "Available on request",
+  "teamSize": "4–6 specialists",
+  "samplePhotos": true,
+  "gallery": [
+    {
+      "photo": "south-elevation-exterior.webp",
+      "caption": "Seaward elevation"
+    },
+    {
+      "photo": "living-space-interior.webp",
+      "caption": "Living space with ocean view"
+    },
+    {
+      "photo": "garden-terrace-landscape.webp",
+      "caption": "Sheltered courtyard"
+    },
+    {
+      "photo": "bedroom-garden-view.webp",
+      "caption": "Master suite"
+    },
+    {
+      "photo": "north-facade-dusk.webp",
+      "caption": "Cor-Ten skin at sunset"
+    },
+    {
+      "photo": "aerial-site-landscape.webp",
+      "caption": "Clifftop site aerial"
+    }
+  ]
+}

@@ -1,24 +1,22 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import SectionDivider from '../components/SectionDivider'
-import useImageFade from '../hooks/useImageFade'
-import type { Project } from '../types/project'
+import { PROJECTS, pictureSections } from '../data/projects'
 
 export default function ProjectDetail() {
   const [searchParams] = useSearchParams()
   const projectId = searchParams.get('id')
 
-  const [projects, setProjects] = useState<Project[]>([])
-  const [project, setProject] = useState<Project | null>(null)
-  const [idx, setIdx] = useState(0)
+  // an unknown or missing id shows the first project
+  const idx = Math.max(PROJECTS.findIndex((p) => p.id === projectId), 0)
+  const project = PROJECTS[idx]
+
   const [currentSlide, setCurrentSlide] = useState(0)
   const [modalOpen, setModalOpen] = useState(false)
   const [matFlipped, setMatFlipped] = useState(false)
   const [specFlipped, setSpecFlipped] = useState(false)
 
-  useImageFade()
-
-  // Section dividers — re-run when project loads
+  // Section dividers — re-run when the project changes
   useEffect(() => {
     if (!project) return
     const observer = new IntersectionObserver(
@@ -68,29 +66,6 @@ export default function ProjectDetail() {
 
     return () => observer.disconnect()
   }, [project])
-
-  // Fetch projects.json
-  useEffect(() => {
-    fetch('/data/projects.json')
-      .then((res) => res.json())
-      .then((data: Project[]) => {
-        // Prefix image paths with / if needed
-        const fixed = data.map((p) => ({
-          ...p,
-          hero: p.hero.startsWith('/') ? p.hero : '/' + p.hero,
-          thumbnail: p.thumbnail.startsWith('/') ? p.thumbnail : '/' + p.thumbnail,
-          gallery: p.gallery.map((g) => ({
-            ...g,
-            src: g.src.startsWith('/') ? g.src : '/' + g.src,
-          })),
-        }))
-        setProjects(fixed)
-        const i = fixed.findIndex((p) => p.id === projectId)
-        const finalIdx = i === -1 ? 0 : i
-        setIdx(finalIdx)
-        setProject(fixed[finalIdx])
-      })
-  }, [projectId])
 
   // Slideshow
   useEffect(() => {
@@ -166,12 +141,14 @@ export default function ProjectDetail() {
 
   if (!project) return null
 
-  const prevIdx = (idx - 1 + projects.length) % projects.length
-  const nextIdx = (idx + 1) % projects.length
-  const prevProject = projects[prevIdx]
-  const nextProject = projects[nextIdx]
+  const prevProject = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length]
+  const nextProject = PROJECTS[(idx + 1) % PROJECTS.length]
 
   const slideImages = [project.thumbnail, ...project.gallery.map((g) => g.src)]
+  // projects have different numbers of pictures
+  const slide = currentSlide % slideImages.length
+  const hasPictures = pictureSections(project.id).length > 0
+  const specs = Object.entries(project.technicalSpecs)
 
   const modalSpecs = [
     { label: 'Project', value: project.title },
@@ -182,15 +159,15 @@ export default function ProjectDetail() {
     { label: 'Services', value: project.services },
     { label: 'Status', value: project.status },
     { label: 'Building Type', value: project.category.charAt(0).toUpperCase() + project.category.slice(1) + ' Architecture' },
-    { label: 'Plot Size', value: 'Available on request' },
-    { label: 'Floors', value: '2 storeys' },
+    { label: 'Plot Size', value: project.plotSize },
+    { label: 'Floors', value: project.floors },
     { label: 'Duration', value: project.technicalSpecs.Completion || 'Available on request' },
-    { label: 'Budget Range', value: 'Available on request' },
-    { label: 'Team Size', value: '4–6 specialists' },
+    { label: 'Budget Range', value: project.budgetRange },
+    { label: 'Team Size', value: project.teamSize },
     { label: 'Structure', value: project.technicalSpecs.Structure || 'Available on request' },
     { label: 'Energy Rating', value: project.technicalSpecs.Sustainability || 'Available on request' },
     { label: 'Key Features', value: project.materials.slice(0, 3).join(', ') },
-  ]
+  ].filter((spec) => spec.value) // leave out what the project has not given
 
   return (
     <>
@@ -213,18 +190,18 @@ export default function ProjectDetail() {
           <div className="proj-detail-intro__text">
             <h2 className="proj-detail-intro__heading reveal">What We Did</h2>
             <p className="proj-detail-intro__body reveal">{project.whatWeDid}</p>
-            <p className="proj-detail-intro__body reveal">
-              Our approach combined deep site analysis with close client collaboration, ensuring every decision — from structural strategy to material selection — was guided by the project's unique context. The result is a space that feels both inevitable and quietly remarkable.
-            </p>
+            {project.approach && <p className="proj-detail-intro__body reveal">{project.approach}</p>}
             <div className="proj-detail-intro__buttons reveal">
               <button className="proj-detail-btn" onClick={openModal}>
                 <span className="material-symbols-outlined">info</span>
                 Project Details
               </button>
-              <Link className="proj-detail-btn" to={`/project-pictures?id=${project.id}`}>
-                <span className="material-symbols-outlined">photo_library</span>
-                Project Pictures
-              </Link>
+              {hasPictures && (
+                <Link className="proj-detail-btn" to={`/project-pictures?id=${project.id}`}>
+                  <span className="material-symbols-outlined">photo_library</span>
+                  Project Pictures
+                </Link>
+              )}
             </div>
           </div>
           <div className="proj-detail-intro__img">
@@ -234,7 +211,7 @@ export default function ProjectDetail() {
                 src={src}
                 alt={`${project.title} — ${i + 1}`}
                 loading="lazy"
-                className={i === currentSlide ? 'slide-active' : ''}
+                className={i === slide ? 'slide-active' : ''}
               />
             ))}
           </div>
@@ -242,80 +219,88 @@ export default function ProjectDetail() {
       </section>
 
       {/* ─── GALLERY (stacking cards) ─── */}
-      <section className="project-gallery-stack" style={{ position: 'relative' }}>
-        <SectionDivider />
-        <div className="project-gallery-stack__header">
-          <h2 className="project-gallery-stack__heading reveal">Project Gallery</h2>
-        </div>
-        <div className="project-gallery-stack__cards">
-          {project.gallery.map((img, i) => (
-            <div key={i} className="gallery-stack-card" style={{ zIndex: i + 1 }}>
-              <img src={img.src} alt={img.caption} loading="lazy" />
-            </div>
-          ))}
-        </div>
-      </section>
+      {project.gallery.length > 0 && (
+        <section className="project-gallery-stack" style={{ position: 'relative' }}>
+          <SectionDivider />
+          <div className="project-gallery-stack__header">
+            <h2 className="project-gallery-stack__heading reveal">Project Gallery</h2>
+          </div>
+          <div className="project-gallery-stack__cards">
+            {project.gallery.map((img, i) => (
+              <div key={i} className="gallery-stack-card" style={{ zIndex: i + 1 }}>
+                <img src={img.src} alt={img.caption} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ─── FLIP CARDS ─── */}
-      <section className="project-flipcards" style={{ position: 'relative' }}>
-        <SectionDivider />
-        <div className="container">
-          <div className="project-flipcards__grid">
-            {/* Materials */}
-            <div className={`flip-card${matFlipped ? ' flipped' : ''}`}>
-              <div className="flip-card__inner">
-                <div className="flip-card__front">
-                  <h3 className="flip-card__title">Materials Used</h3>
-                  <p className="flip-card__desc">Every material is chosen with intention — for its texture, its honesty, and the way it ages. We believe the palette of a building should feel as inevitable as the landscape around it.</p>
-                  <button className="flip-card__btn" onClick={() => setMatFlipped(true)}>
-                    <span className="material-symbols-outlined">flip</span>
-                    View Materials
-                  </button>
-                </div>
-                <div className="flip-card__back">
-                  <p className="flip-card__back-title">Materials Used</p>
-                  <ul className="flip-card__back-list">
-                    {project.materials.map((m) => <li key={m}>{m}</li>)}
-                  </ul>
-                  <button className="flip-card__back-btn" onClick={() => setMatFlipped(false)}>
-                    <span className="material-symbols-outlined">undo</span>
-                    Flip Back
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Specs */}
-            <div className={`flip-card${specFlipped ? ' flipped' : ''}`}>
-              <div className="flip-card__inner">
-                <div className="flip-card__front">
-                  <h3 className="flip-card__title">Technical Specifications</h3>
-                  <p className="flip-card__desc">Behind every considered surface lies rigorous engineering. Structure, insulation, glazing, and sustainability are not afterthoughts — they are the foundation of lasting architecture.</p>
-                  <button className="flip-card__btn" onClick={() => setSpecFlipped(true)}>
-                    <span className="material-symbols-outlined">flip</span>
-                    View Specs
-                  </button>
-                </div>
-                <div className="flip-card__back">
-                  <p className="flip-card__back-title">Technical Specifications</p>
-                  <div className="flip-card__spec-list">
-                    {Object.entries(project.technicalSpecs).map(([key, val]) => (
-                      <div key={key} className="flip-card__spec-row">
-                        <p className="flip-card__spec-label">{key}</p>
-                        <p className="flip-card__spec-value">{val}</p>
-                      </div>
-                    ))}
+      {(project.materials.length > 0 || specs.length > 0) && (
+        <section className="project-flipcards" style={{ position: 'relative' }}>
+          <SectionDivider />
+          <div className="container">
+            <div className="project-flipcards__grid">
+              {/* Materials */}
+              {project.materials.length > 0 && (
+                <div className={`flip-card${matFlipped ? ' flipped' : ''}`}>
+                  <div className="flip-card__inner">
+                    <div className="flip-card__front">
+                      <h3 className="flip-card__title">Materials Used</h3>
+                      <p className="flip-card__desc">Every material is chosen with intention — for its texture, its honesty, and the way it ages. We believe the palette of a building should feel as inevitable as the landscape around it.</p>
+                      <button className="flip-card__btn" onClick={() => setMatFlipped(true)}>
+                        <span className="material-symbols-outlined">flip</span>
+                        View Materials
+                      </button>
+                    </div>
+                    <div className="flip-card__back">
+                      <p className="flip-card__back-title">Materials Used</p>
+                      <ul className="flip-card__back-list">
+                        {project.materials.map((m) => <li key={m}>{m}</li>)}
+                      </ul>
+                      <button className="flip-card__back-btn" onClick={() => setMatFlipped(false)}>
+                        <span className="material-symbols-outlined">undo</span>
+                        Flip Back
+                      </button>
+                    </div>
                   </div>
-                  <button className="flip-card__back-btn" onClick={() => setSpecFlipped(false)}>
-                    <span className="material-symbols-outlined">undo</span>
-                    Flip Back
-                  </button>
                 </div>
-              </div>
+              )}
+
+              {/* Specs */}
+              {specs.length > 0 && (
+                <div className={`flip-card${specFlipped ? ' flipped' : ''}`}>
+                  <div className="flip-card__inner">
+                    <div className="flip-card__front">
+                      <h3 className="flip-card__title">Technical Specifications</h3>
+                      <p className="flip-card__desc">Behind every considered surface lies rigorous engineering. Structure, insulation, glazing, and sustainability are not afterthoughts — they are the foundation of lasting architecture.</p>
+                      <button className="flip-card__btn" onClick={() => setSpecFlipped(true)}>
+                        <span className="material-symbols-outlined">flip</span>
+                        View Specs
+                      </button>
+                    </div>
+                    <div className="flip-card__back">
+                      <p className="flip-card__back-title">Technical Specifications</p>
+                      <div className="flip-card__spec-list">
+                        {specs.map(([key, val]) => (
+                          <div key={key} className="flip-card__spec-row">
+                            <p className="flip-card__spec-label">{key}</p>
+                            <p className="flip-card__spec-value">{val}</p>
+                          </div>
+                        ))}
+                      </div>
+                      <button className="flip-card__back-btn" onClick={() => setSpecFlipped(false)}>
+                        <span className="material-symbols-outlined">undo</span>
+                        Flip Back
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ─── PROJECT NAV ─── */}
       <section style={{ padding: 'clamp(40px,4vw,60px) 0', background: '#0a0a0a', position: 'relative' }}>

@@ -2,68 +2,19 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import SectionDivider from '../components/SectionDivider'
 import useSectionDividers from '../hooks/useSectionDividers'
-import type { GalleryImage, Project } from '../types/project'
-
-const SECTIONS: { id: string; label: string; images: GalleryImage[] }[] = [
-  { id: 'exterior', label: 'Exterior', images: [
-    { src: '/images/pictures/exterior/ext-1.webp', caption: 'Front Elevation' },
-    { src: '/images/pictures/exterior/ext-2.webp', caption: 'Side Perspective' },
-    { src: '/images/pictures/exterior/ext-3.webp', caption: 'Garden Approach' },
-    { src: '/images/pictures/exterior/ext-4.webp', caption: 'Evening Elevation' },
-  ]},
-  { id: 'interior', label: 'Interior', images: [
-    { src: '/images/pictures/interior/int-1.webp', caption: 'Living Space' },
-    { src: '/images/pictures/interior/int-2.webp', caption: 'Open Plan Kitchen' },
-    { src: '/images/pictures/interior/int-3.webp', caption: 'Master Bedroom' },
-    { src: '/images/pictures/interior/int-4.webp', caption: 'Bathroom Detail' },
-  ]},
-  { id: 'plans2d', label: '2D Plans', images: [
-    { src: '/images/pictures/plans2d/plan-1.webp', caption: 'Ground Floor Plan' },
-    { src: '/images/pictures/plans2d/plan-2.webp', caption: 'First Floor Plan' },
-    { src: '/images/pictures/plans2d/plan-3.webp', caption: 'South Elevation' },
-    { src: '/images/pictures/plans2d/plan-4.webp', caption: 'Cross Section' },
-  ]},
-  { id: 'renders3d', label: '3D Renders', images: [
-    { src: '/images/pictures/renders3d/render-1.webp', caption: 'Exterior Visualization' },
-    { src: '/images/pictures/renders3d/render-2.webp', caption: 'Aerial 3D View' },
-    { src: '/images/pictures/renders3d/render-3.webp', caption: 'Interior Render' },
-    { src: '/images/pictures/renders3d/render-4.webp', caption: 'Garden Render' },
-  ]},
-  { id: 'site-landscape', label: 'Site & Landscape', images: [
-    { src: '/images/pictures/site-landscape/site-1.webp', caption: 'Aerial Site View' },
-    { src: '/images/pictures/site-landscape/site-2.webp', caption: 'Surrounding Landscape' },
-    { src: '/images/pictures/site-landscape/site-3.webp', caption: 'Site Context' },
-    { src: '/images/pictures/site-landscape/site-4.webp', caption: 'Approach View' },
-  ]},
-  { id: 'construction', label: 'Construction', images: [
-    { src: '/images/pictures/construction/const-1.webp', caption: 'Foundation Stage' },
-    { src: '/images/pictures/construction/const-2.webp', caption: 'Steel Frame Erection' },
-    { src: '/images/pictures/construction/const-3.webp', caption: 'Envelope Completion' },
-    { src: '/images/pictures/construction/const-4.webp', caption: 'Interior Fit-Out' },
-  ]},
-]
+import { PROJECTS, pictureSections } from '../data/projects'
 
 export default function ProjectPictures() {
   const [searchParams] = useSearchParams()
-  const projectId = searchParams.get('id') || 'glass-pavilion'
-  const [project, setProject] = useState<Project | null>(null)
+  // an unknown or missing id shows the first project
+  const project = PROJECTS.find((p) => p.id === searchParams.get('id')) ?? PROJECTS[0]
+  const sections = pictureSections(project.id)
   const [activeTab, setActiveTab] = useState('exterior')
+  // the first tab stands in when the project has no photos for the chosen one
+  const currentTab = sections.some((s) => s.id === activeTab) ? activeTab : sections[0]?.id
   const tabsRef = useRef<HTMLDivElement>(null)
 
   useSectionDividers()
-
-  // Fetch project data for hero
-  useEffect(() => {
-    fetch('/data/projects.json')
-      .then((res) => res.json())
-      .then((data: Project[]) => {
-        const p = data.find((proj) => proj.id === projectId) || data[0]
-        setProject({
-          ...p,
-          hero: p.hero.startsWith('/') ? p.hero : '/' + p.hero,
-        })
-      })
-  }, [projectId])
 
   // Hero reveal
   useEffect(() => {
@@ -151,8 +102,6 @@ export default function ProjectPictures() {
     }
   }
 
-  if (!project) return null
-
   return (
     <>
       {/* ─── HERO ─── */}
@@ -162,7 +111,7 @@ export default function ProjectPictures() {
         </div>
         <div className="pp-hero__overlay"></div>
         <div className="pp-hero__content">
-          <Link to={`/project?id=${projectId}`} className="pp-hero__back reveal">
+          <Link to={`/project?id=${project.id}`} className="pp-hero__back reveal">
             <svg width="16" height="10" viewBox="0 0 20 12" fill="none"><path d="M19 6H1M7 1L1 6l6 5" stroke="currentColor" strokeWidth="1" /></svg>
             Back to Project
           </Link>
@@ -173,10 +122,10 @@ export default function ProjectPictures() {
 
       {/* ─── STICKY TABS ─── */}
       <div className="pp-tabs" ref={tabsRef}>
-        {SECTIONS.map((sec) => (
+        {sections.map((sec) => (
           <button
             key={sec.id}
-            className={`pp-tab${activeTab === sec.id ? ' active' : ''}`}
+            className={`pp-tab${currentTab === sec.id ? ' active' : ''}`}
             onClick={() => handleTabClick(sec.id)}
           >
             {sec.label}
@@ -185,20 +134,31 @@ export default function ProjectPictures() {
       </div>
 
       {/* ─── SECTIONS ─── */}
-      {SECTIONS.map((sec) => (
+      {sections.map((sec) => (
         <section key={sec.id} className="pp-section" id={`sec-${sec.id}`}>
           <SectionDivider />
           <div className="pp-section__header">
             <h2 className="pp-section__title">{sec.label}</h2>
           </div>
-          <div className="pp-stack">
-            {sec.images.map((img, i) => (
-              <div key={i} className="pp-stack__card" style={{ zIndex: i + 1 }}>
-                <img src={img.src} alt={img.caption} loading="lazy" />
-                <div className="pp-stack__card__caption">{img.caption}</div>
-              </div>
-            ))}
-          </div>
+          {sec.drawings ? (
+            <div className="pp-plans">
+              {sec.images.map((img, i) => (
+                <figure key={i} className="pp-plan">
+                  <img src={img.src} alt={img.caption || project.title} loading="lazy" />
+                  {img.caption && <figcaption>{img.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <div className="pp-stack">
+              {sec.images.map((img, i) => (
+                <div key={i} className="pp-stack__card" style={{ zIndex: i + 1 }}>
+                  <img src={img.src} alt={img.caption || project.title} loading="lazy" />
+                  {img.caption && <div className="pp-stack__card__caption">{img.caption}</div>}
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       ))}
     </>

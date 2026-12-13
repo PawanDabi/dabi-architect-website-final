@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* The one typeface of the site. The range maps every font-weight used below to
+   this single cut, so the browser never fakes a bolder one */
+@font-face {
+  font-family: 'Vonca';
+  src: url('/fonts/vonca-medium.otf') format('opentype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ══════════════════════════════════════════════════════════════
    DABI ARCHITECTS
    Portfolio Stylesheet — React Migration
@@ -26,8 +36,9 @@
   --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
   --max-w:        1600px;
 
-  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-  --font-serif:   'Cormorant Garamond', 'Georgia', serif;
+  /* body and headings; both Vonca now, kept apart in case they differ again */
+  --font-sans:    'Vonca', sans-serif;
+  --font-serif:   'Vonca', serif;
 
   --section-gap:  clamp(100px, 14vw, 200px);
   --container-pad: clamp(20px, 5vw, 80px);
@@ -48,6 +59,8 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  /* no italic cut was chosen, so do not let the browser slant this one */
+  font-synthesis: none;
 }
 
 body {
@@ -213,23 +226,45 @@ body::after {
 }
 
 .nav__logo a {
-  font-family: var(--font-sans);
-  font-size: 24px;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  color: var(--white);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1;
+  display: block;
 }
-.nav__logo a span {
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--grey-400);
-  margin-top: 8px;
+.nav__logo .lockup {
+  width: clamp(200px, 16vw, 240px);
+}
+
+/* DABI ARCHITECTS and the slogan (components/BrandLockup). Each row keeps the
+   shape of its artwork, so the whole thing scales with its width */
+.lockup,
+.lockup__row {
+  display: block;
+}
+.lockup__row {
+  position: relative;
+}
+.lockup__row--name {
+  aspect-ratio: 2865 / 356;
+}
+.lockup__row--slogan {
+  aspect-ratio: 2865 / 201;
+  margin-top: 3%;
+}
+/* everything starts hidden; lib/lockup brings it into focus */
+.lockup__word,
+.lockup__letter {
+  opacity: 0;
+  will-change: filter, opacity;
+}
+/* a letter-wide window over one of the images */
+.lockup__letter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+.lockup__letter img {
+  position: absolute;
+  top: 0;
+  max-width: none;
 }
 
 .nav__links {
@@ -398,7 +433,7 @@ body::after {
 }
 .overlay-link::before {
   content: attr(data-num);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   color: var(--grey-600);
   font-weight: 400;
@@ -482,7 +517,7 @@ body::after {
 }
 
 .hero__eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -491,7 +526,7 @@ body::after {
 }
 
 .hero__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(52px, 7.5vw, 96px);
   font-weight: 400;
   font-style: normal;
@@ -528,7 +563,7 @@ body::after {
 
 .hero__btn {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -759,7 +794,7 @@ body::after {
   display: block !important;
 }
 #philosophy .philosophy__heading {
-  font-family: 'Playfair Display', serif !important;
+  font-family: var(--font-serif) !important;
   font-size: clamp(22px,2.2vw,34px) !important;
   font-weight: 400 !important;
   font-style: normal !important;
@@ -786,7 +821,7 @@ body::after {
   align-items: center !important;
   gap: 10px !important;
   margin-top: 24px !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
   padding: 12px 24px !important;
@@ -910,7 +945,7 @@ body::after {
   white-space: nowrap !important;
 }
 .acclaim__quote {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(32px, 4vw, 64px);
   line-height: 1.1;
   color: var(--white);
@@ -1035,7 +1070,7 @@ body::after {
 }
 
 .project-card__index {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.12em;
   color: var(--grey-700);
@@ -1052,7 +1087,7 @@ body::after {
 }
 
 .project-card__meta {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 300;
   letter-spacing: 0.04em;
   color: var(--grey-600);
@@ -1093,7 +1128,7 @@ body::after {
   margin-bottom: clamp(48px, 6vw, 80px);
 }
 .home-projects__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(32px, 4vw, 56px);
   font-weight: 400;
   color: var(--white);
@@ -1117,6 +1152,12 @@ body::after {
   align-items: center;
   justify-content: center;
   gap: 48px;
+}
+
+/* phones: page numbers on their own row, so Prev and Next stay on screen */
+@media (max-width: 600px) {
+  .home-projects__pagination { flex-wrap: wrap; row-gap: 24px; }
+  .home-projects__pagination > div { order: -1; width: 100%; justify-content: center; }
 }
 
 /* Project card grayscale — slow smooth transition matching production */
@@ -1170,7 +1211,7 @@ body::after {
 }
 
 .cta__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(48px, 7vw, 100px);
   font-weight: 400;
   font-style: normal;
@@ -1277,7 +1318,7 @@ body::after {
   align-items: center;
   padding-top: 32px;
   border-top: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 300;
   color: var(--grey-700);
   letter-spacing: 0.04em;
@@ -1408,7 +1449,7 @@ body::after {
   margin-bottom: 24px;
 }
 .svc-hero__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(52px, 7vw, 110px);
   font-weight: 400;
   font-style: normal;
@@ -1447,7 +1488,7 @@ body::after {
   margin-bottom: 20px;
 }
 .svc-intro__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(32px, 3.5vw, 54px);
   font-weight: 400;
   font-style: normal;
@@ -1533,7 +1574,7 @@ body::after {
   margin-bottom: 18px;
 }
 .svc-row__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(28px, 2.5vw, 40px);
   font-weight: 400;
   font-style: normal;
@@ -1606,14 +1647,14 @@ body::after {
   margin-bottom: 72px;
 }
 .svc-pillars__label {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: rgba(255, 255, 255,0.35);
   margin-bottom: 20px;
 }
 .svc-pillars__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(32px, 3.5vw, 56px);
   font-weight: 400;
   font-style: normal;
@@ -1674,7 +1715,7 @@ body::after {
   font-variation-settings: 'wght' 100;
 }
 .svc-pillar__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(20px, 1.8vw, 26px);
   font-weight: 400;
   font-style: normal;
@@ -1713,7 +1754,7 @@ body::after {
   margin-bottom: 72px;
 }
 .svc-process__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(32px, 3.5vw, 54px);
   font-weight: 400;
   font-style: normal;
@@ -1761,7 +1802,7 @@ body::after {
   display: block;
 }
 .svc-step__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(18px, 1.5vw, 22px);
   font-weight: 400;
   font-style: normal;
@@ -1821,7 +1862,7 @@ body::after {
   50%       { transform: translateX(5px); opacity: 1; }
 }
 .svc-deliver__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(28px, 2.8vw, 44px);
   font-weight: 400;
   font-style: normal;
@@ -1885,7 +1926,7 @@ body::after {
   transform: translateX(4px);
 }
 .svc-deliver__item-num {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.18em;
   color: rgba(255, 255, 255,0.7);
   text-transform: uppercase;
@@ -1959,7 +2000,7 @@ body::after {
 }
 .dlv-modal__close:hover { color: var(--white); }
 .dlv-modal__num {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(255, 255, 255,0.4);
@@ -2105,7 +2146,7 @@ body::after {
   margin-bottom: 28px;
 }
 .abt-hero__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(52px, 7vw, 110px);
   font-weight: 400;
   line-height: 1.0;
@@ -2161,7 +2202,7 @@ body::after {
   border: 1px solid rgba(255, 255, 255,0.12);
 }
 .abt-stack__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(32px, 3.5vw, 52px);
   font-weight: 400;
   color: var(--white);
@@ -2214,7 +2255,7 @@ body::after {
 .abt-values__inner { max-width: 1400px; margin: 0 auto; }
 .abt-values__header { margin-bottom: 80px; }
 .abt-values__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(36px, 4vw, 60px);
   font-weight: 400;
   color: var(--white);
@@ -2232,11 +2273,11 @@ body::after {
 .abt-values__row--reverse .abt-values__text { order: 2; }
 .abt-values__row--reverse .abt-values__img  { order: 1; }
 .abt-values__num {
-  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
   color: rgba(255, 255, 255,0.2); margin-bottom: 20px; display: block;
 }
 .abt-values__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(26px, 2.5vw, 38px);
   font-weight: 400; color: var(--white); margin-bottom: 20px; line-height: 1.2;
 }
@@ -2263,12 +2304,12 @@ body::after {
   gap: 40px; text-align: center;
 }
 .abt-stat__num {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(48px, 5vw, 72px);
   font-weight: 400; color: var(--white); line-height: 1; margin-bottom: 12px; display: block;
 }
 .abt-stat__label {
-  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255,0.35);
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255,0.35);
 }
 
 /* Design Principles */
@@ -2282,7 +2323,7 @@ body::after {
   color: rgba(255, 255, 255,0.35); margin-bottom: 20px; display: block;
 }
 .abt-principles__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(36px, 4vw, 60px);
   font-weight: 400; color: var(--white); line-height: 1.1;
 }
@@ -2352,7 +2393,7 @@ body::after {
 .abt-principle:hover .abt-principle__icon .material-symbols-outlined { color: var(--white); }
 
 .abt-principle__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(16px, 1.4vw, 20px);
   font-weight: 400; color: var(--white); margin-bottom: 10px; line-height: 1.2;
 }
@@ -2407,7 +2448,7 @@ body::after {
   padding: clamp(36px, 4vw, 64px); background: #0a0a0a;
 }
 .abt-founders__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(36px, 4vw, 56px);
   font-weight: 400; color: var(--white); line-height: 1.1; margin-bottom: 28px;
 }
@@ -2431,7 +2472,7 @@ body::after {
   color: rgba(255, 255, 255,0.35); margin-bottom: 20px; display: block;
 }
 .abt-team__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(36px, 4vw, 60px);
   font-weight: 400; color: var(--white); line-height: 1.1;
 }
@@ -2453,7 +2494,7 @@ body::after {
   filter: grayscale(0%) !important; transform: scale(1.05) !important;
 }
 .abt-member__name {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: 18px; font-weight: 400; color: var(--white); margin-bottom: 6px;
 }
 .abt-member__role {
@@ -2502,7 +2543,7 @@ body::after {
   text-transform: uppercase; color: rgba(255, 255, 255,0.5); margin-bottom: 28px;
 }
 .proj-hero__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(52px, 7vw, 110px);
   font-weight: 400; line-height: 1.0; letter-spacing: -0.02em;
   color: var(--white); margin-bottom: 32px;
@@ -2535,7 +2576,7 @@ body::after {
   color: rgba(255, 255, 255,0.35); margin-bottom: 20px; display: block;
 }
 .proj-featured__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(32px,3.5vw,52px); font-weight: 400;
   color: var(--white); line-height: 1.15; margin-bottom: 20px;
 }
@@ -2544,7 +2585,7 @@ body::after {
   color: rgba(255, 255, 255,0.3); margin-bottom: 24px;
 }
 .proj-featured__quote {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(18px,1.8vw,24px); font-weight: 400; font-style: normal;
   color: rgba(255, 255, 255,0.6); line-height: 1.5;
   border-left: 2px solid rgba(255, 255, 255,0.12); padding-left: 24px;
@@ -2576,7 +2617,7 @@ body::after {
   color: var(--white); line-height: 1; display: block;
 }
 .proj-stat__label {
-  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
   color: rgba(255, 255, 255,0.35);
 }
 @media (max-width: 700px) {
@@ -2596,7 +2637,7 @@ body::after {
   color: rgba(255, 255, 255,0.35); margin-bottom: 20px; display: block;
 }
 .proj-process__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(36px,4vw,60px); font-weight: 400; color: var(--white); line-height: 1.1;
 }
 .proj-process__track {
@@ -2661,7 +2702,7 @@ body::after {
 }
 .proj-step:hover .proj-step__icon .material-symbols-outlined { color: var(--white); }
 .proj-step__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(16px,1.4vw,20px); font-weight: 400; color: var(--white);
   margin-bottom: 10px;
 }
@@ -2698,7 +2739,7 @@ body::after {
   color: rgba(255, 255, 255,0.35); margin-bottom: 20px; display: block;
 }
 .proj-testimonials__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(36px,4vw,60px); font-weight: 400; color: var(--white); line-height: 1.1;
 }
 .proj-testimonials__marquee {
@@ -2720,7 +2761,7 @@ body::after {
   border-color: rgba(255, 255, 255,0.2); background: rgba(255, 255, 255,0.02);
 }
 .proj-testimonial__quote {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(16px,1.4vw,20px); font-weight: 400; font-style: normal;
   color: rgba(255, 255, 255,0.6); line-height: 1.6; margin-bottom: 28px;
 }
@@ -2728,7 +2769,7 @@ body::after {
   font-size: 14px; font-weight: 400; color: var(--white); margin-bottom: 4px;
 }
 .proj-testimonial__project {
-  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
   color: rgba(255, 255, 255,0.3);
 }
 
@@ -2770,7 +2811,7 @@ body::after {
   padding: clamp(80px,10vw,160px) clamp(48px,5vw,96px) clamp(64px,6vw,100px);
 }
 .proj-detail-hero__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(52px, 7vw, 110px); font-weight: 400;
   line-height: 1.0; letter-spacing: -0.02em; color: var(--white); margin-bottom: 24px;
 }
@@ -2794,7 +2835,7 @@ body::after {
   border: 1px solid rgba(255, 255, 255,0.18); padding: clamp(40px, 5vw, 72px);
 }
 .proj-detail-intro__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(28px, 3vw, 44px); font-weight: 400;
   line-height: 1.2; margin-bottom: 28px;
 }
@@ -2843,7 +2884,7 @@ body::after {
   text-align: center;
 }
 .project-gallery-stack__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(36px, 4vw, 60px); font-weight: 400; color: var(--white); line-height: 1.1;
 }
 .gallery-stack-card {
@@ -2853,7 +2894,8 @@ body::after {
 }
 .gallery-stack-card img {
   width: 100%; height: 100%; object-fit: cover;
-  filter: grayscale(100%); transition: filter 1s ease; display: block;
+  /* same timing as the home screen */
+  filter: grayscale(100%); transition: filter 1.2s ease; display: block;
 }
 .gallery-stack-card:hover img { filter: grayscale(0%); }
 @media (max-width: 768px) {
@@ -2867,7 +2909,7 @@ body::after {
   gap: clamp(48px, 8vw, 120px); align-items: start;
 }
 .project-story__heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(28px, 3vw, 44px); font-weight: 400;
   line-height: 1.2; margin-bottom: 28px;
 }
@@ -2879,6 +2921,8 @@ body::after {
 /* Flip Cards — 3D flip */
 .project-flipcards { padding: clamp(40px, 4vw, 60px) 0; background: #0a0a0a; }
 .project-flipcards__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+/* a project with only materials, or only specs: centre the one card */
+.project-flipcards__grid > :only-child { grid-column: 1 / -1; justify-self: center; width: min(100%, 640px); }
 .flip-card { perspective: 1200px; height: 600px; }
 .flip-card__inner {
   position: relative; width: 100%; height: 100%;
@@ -2907,7 +2951,7 @@ body::after {
 }
 .flip-card__back::-webkit-scrollbar { display: none; }
 .flip-card__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(24px, 2.5vw, 36px); font-weight: 400; color: var(--white);
   line-height: 1.2; margin-bottom: 20px;
 }
@@ -2926,7 +2970,7 @@ body::after {
 .flip-card__btn:hover { background: #ffffff; color: #0a0a0a; border-color: var(--white); }
 .flip-card__btn .material-symbols-outlined { font-size: 16px; }
 .flip-card__back-title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(22px, 2.5vw, 32px); font-weight: 400;
   color: var(--white); margin-bottom: 28px;
 }
@@ -2951,7 +2995,7 @@ body::after {
 }
 .flip-card__back-btn {
   display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
-  margin-top: 24px; font-family: var(--font-sans); font-size: 11px; font-weight: 400;
+  margin-top: 24px; font-family: var(--font-sans); font-size: 12px; font-weight: 400;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-500);
   background: none; border: none; cursor: pointer; padding: 0; transition: color 0.3s;
 }
@@ -2986,7 +3030,7 @@ body::after {
 }
 .modal__close:hover { color: var(--white); }
 .modal__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(24px, 3vw, 36px); font-weight: 400;
   margin-bottom: 36px; text-align: center;
 }
@@ -3057,7 +3101,7 @@ body::after {
 }
 .pp-hero__back:hover { background: #ffffff; color: #0a0a0a; border-color: var(--white); }
 .pp-hero__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(52px, 7vw, 110px); font-weight: 400; color: var(--white);
   line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 32px;
 }
@@ -3123,6 +3167,19 @@ body::after {
   color: rgba(255, 255, 255,0.7);
 }
 
+/* a project's floor plans: whole and in their own colours, side by side */
+.pp-plans {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+  gap: 32px; margin: 0 clamp(16px,5vw,96px);
+}
+.pp-plan { flex: 1 1 320px; max-width: 700px; }
+.pp-plan img { height: auto; object-fit: contain; background: #ffffff; }
+.pp-plan figcaption {
+  padding-top: 14px; text-align: center;
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255, 255, 255,0.7);
+}
+
 @media (max-width: 768px) {
   .pp-stack__card { position: relative; top: auto; height: 50vh; margin-bottom: 12px; }
   .pp-tabs { justify-content: flex-start; }
@@ -3173,7 +3230,7 @@ body::after {
   color: rgba(255, 255, 255,0.5); margin-bottom: 28px; opacity: 0; animation: chatFadeUp 0.8s ease 0.2s forwards;
 }
 .contact-hero__title {
-  font-family: 'Playfair Display', serif; font-size: clamp(56px, 8vw, 120px); font-weight: 400;
+  font-family: var(--font-serif); font-size: clamp(56px, 8vw, 120px); font-weight: 400;
   line-height: 1.0; letter-spacing: -0.02em; color: var(--white); margin-bottom: 32px;
   opacity: 0; animation: chatFadeUp 0.8s ease 0.4s forwards;
 }
@@ -3273,7 +3330,7 @@ body::after {
 .enq-front__tag { font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255,0.7); }
 .enq-front__center { display: flex; flex-direction: column; gap: 24px; }
 .enq-front__heading {
-  font-family: 'Playfair Display', serif; font-size: clamp(40px, 6vw, 80px); font-weight: 400;
+  font-family: var(--font-serif); font-size: clamp(40px, 6vw, 80px); font-weight: 400;
   color: var(--white); line-height: 1.1; letter-spacing: -0.02em;
 }
 .enq-front__heading em { font-style: normal; color: var(--white); }
@@ -3282,8 +3339,8 @@ body::after {
 .enq-front__info { display: flex; flex-direction: column; gap: 4px; }
 .enq-front__info p { font-size: 15px; font-weight: 400; color: rgba(255, 255, 255,0.8); }
 .enq-front__btn {
-  display: inline-flex; align-items: center; gap: 10px; font-family: 'Inter', sans-serif;
-  font-size: 11px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-sans);
+  font-size: 12px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--white); border: 1px solid rgba(255, 255, 255,0.5); padding: 16px 32px;
   background: none; cursor: pointer;
   transition: background 0.35s, color 0.35s, border-color 0.35s, box-shadow 0.35s;
@@ -3298,16 +3355,16 @@ body::after {
 
 .enq-back__top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255,0.1); }
 .enq-back__title {
-  font-family: 'Playfair Display', serif; font-size: clamp(24px, 2.8vw, 36px); font-weight: 500;
+  font-family: var(--font-serif); font-size: clamp(24px, 2.8vw, 36px); font-weight: 500;
   color: var(--white); line-height: 1.2;
 }
 .enq-back__title span {
-  display: block; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 300;
+  display: block; font-family: var(--font-sans); font-size: 12px; font-weight: 300;
   letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255,0.35); margin-bottom: 6px;
 }
 .enq-back__close {
-  display: inline-flex; align-items: center; gap: 6px; font-family: 'Inter', sans-serif;
-  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255,0.3);
+  display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-sans);
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255,0.3);
   background: none; border: 1px solid rgba(255, 255, 255,0.15); cursor: pointer;
   transition: color 0.3s, border-color 0.3s; padding: 8px 16px; flex-shrink: 0; margin-top: 4px;
 }
@@ -3324,12 +3381,12 @@ body::after {
 }
 .sf-field:focus-within { border-color: rgba(255, 255, 255,0.5); background: rgba(255, 255, 255,0.06); }
 .sf-field label {
-  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
   font-weight: 600; color: rgba(255, 255, 255,0.85); transition: color 0.3s;
 }
 .sf-field input, .sf-field select, .sf-field textarea {
   background: transparent; border: none; outline: none; padding: 2px 0;
-  font-size: 15px; font-weight: 400; font-family: 'Inter', sans-serif;
+  font-size: 15px; font-weight: 400; font-family: var(--font-sans);
   color: var(--white); width: 100%; -webkit-appearance: none;
 }
 .sf-field input::placeholder, .sf-field textarea::placeholder { color: rgba(255, 255, 255,0.22); }
@@ -3341,10 +3398,10 @@ body::after {
 .sf-field select option { background: #1a1a1a; color: var(--white); font-weight: 300; }
 .sf-field textarea { resize: none; height: 56px; line-height: 1.7; }
 .sf-submit { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.sf-submit__note { font-size: 11px; color: rgba(255, 255, 255,0.25); }
+.sf-submit__note { font-size: 12px; color: rgba(255, 255, 255,0.25); }
 .sf-submit__btn {
   padding: 15px 36px; background: rgba(255, 255, 255,0.06); border: 1px solid rgba(255, 255, 255,0.35);
-  color: var(--white); font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.22em;
+  color: var(--white); font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.22em;
   text-transform: uppercase; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; flex-shrink: 0;
 }
 .sf-submit__btn:hover { background: #ffffff; color: #0a0a0a; border-color: var(--white); }
@@ -3397,17 +3454,23 @@ body::after {
   inset: 0;
   z-index: 999;
 }
+/* five strips with rounded bottoms; the round ends sit below the screen
+   until the strips lift. --curve sets how deep each round end is
+   (10vw is half a strip's width, so a half circle) */
 .preloader__panels {
+  --curve: 10vw;
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% + var(--curve));
   display: grid;
   grid-template-columns: repeat(5, 1fr);
 }
 .preloader__panel {
   background: #0a0a0a;
-  /* covers sub-pixel seams between panels at fractional device-pixel
-     ratios — travels with the panel's own transform, unlike a static
-     backdrop on the container, so the lift-away reveal still works */
+  border-radius: 0 0 50% 50% / 0 0 var(--curve) var(--curve);
+  /* covers sub-pixel seams between strips at fractional device-pixel ratios */
   box-shadow: 1px 0 0 0 #0a0a0a;
   will-change: transform;
 }
@@ -3418,35 +3481,25 @@ body::after {
   align-items: center;
   justify-content: center;
 }
-/* studio name as artwork: DABI in Vonca ExtraBold, ARCHITECTS in Vonca ExtraLight (#999999) */
-.preloader__wordmark {
-  position: relative;
+.preloader__name .lockup {
   width: min(65vw, 1200px);
 }
-.preloader__word {
-  height: auto;
+/* intro only: smaller slogan letters that still span the whole name. Each
+   letter shrinks where it stands, so only the space between them grows; the
+   end letters shrink towards the edges to stay lined up with D and S */
+.preloader__name .lockup__row--slogan .lockup__letter {
+  transform: scale(0.85); /* letter size: lower is smaller */
+  transform-origin: 50% 0;
 }
-/* both start hidden; the Preloader timeline brings them into focus */
-.preloader__word,
-.preloader__letter {
-  opacity: 0;
-  will-change: filter, opacity;
+.preloader__name .lockup__row--slogan .lockup__letter:first-child {
+  transform-origin: 0 0;
 }
-/* a letter-wide window over the ARCHITECTS image, laid on top of DABI */
-.preloader__letter {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  overflow: hidden;
-}
-.preloader__letter img {
-  position: absolute;
-  top: 0;
-  max-width: none;
+.preloader__name .lockup__row--slogan .lockup__letter:last-child {
+  transform-origin: 100% 0;
 }
 /* phones: narrower side gaps so the name stays readable */
 @media (max-width: 600px) {
-  .preloader__wordmark {
+  .preloader__name .lockup {
     width: 86vw;
   }
 }
