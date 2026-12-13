@@ -34,15 +34,12 @@ for (const id of IDS) {
 
     expect(id, 'folder names are lowercase words joined with dashes').toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
     expect.soft(REQUIRED.filter((field) => !info[field]), 'fields missing from project.json').toEqual([])
-    expect.soft(['residential', 'commercial', 'restoration']).toContain(info.category)
+    expect.soft(['residential', 'commercial', 'restoration', 'interior']).toContain(info.category)
     for (const name of ['cover', 'hero']) {
       expect.soft(files.some((file) => file.startsWith(`${name}.`)), `${name} image`).toBe(true)
     }
     for (const { photo } of info.gallery ?? []) {
-      const found = [folder, ...(info.samplePhotos ? [join(ROOT, '_sample')] : [])].some((base) =>
-        existsSync(join(base, 'gallery', photo)),
-      )
-      expect.soft(found, `gallery photo ${photo}`).toBe(true)
+      expect.soft(existsSync(join(folder, 'gallery', photo)), `gallery photo ${photo}`).toBe(true)
     }
   })
 

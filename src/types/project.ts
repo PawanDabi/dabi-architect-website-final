@@ -1,4 +1,4 @@
-export type ProjectCategory = 'residential' | 'commercial' | 'restoration'
+export type ProjectCategory = 'residential' | 'commercial' | 'restoration' | 'interior'
 
 export type ProjectFilter = 'all' | ProjectCategory
 
@@ -33,8 +33,6 @@ export interface ProjectInfo extends OptionalDetails {
   whatWeDid?: string
   materials?: string[]
   technicalSpecs?: Partial<Record<string, string>>
-  /** use the stand-in photos of _sample wherever the project has none */
-  samplePhotos?: boolean
   /** pictures and captions for the project page; without it, all of gallery/ */
   gallery?: { photo: string; caption?: string }[]
 }

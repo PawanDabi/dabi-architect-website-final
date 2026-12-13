@@ -1,0 +1,21 @@
+{
+  "order": 20,
+  "title": "Coltro Residence",
+  "category": "interior",
+  "location": "",
+  "year": "",
+  "client": "",
+  "area": "",
+  "status": "",
+  "services": "Interior Design",
+  "description": "New bathrooms for a private home, finished in soft stone tones with walnut vanities and brass fittings, together with an arched pool pavilion.",
+  "whatWeDid": "We redesigned the master bathroom with a double vanity, and a bathtub and shower behind a glass door, added a half bath and created a new bathroom for the second bedroom. The drawings cover elevations, sections, ceiling and lighting layouts, a door schedule and fixture selections.",
+  "materials": [
+    "Stone-finish walls and floor",
+    "Walnut-finish vanities",
+    "Marble countertops",
+    "Brass fixtures",
+    "Tempered glass doors"
+  ],
+  "technicalSpecs": {}
+}

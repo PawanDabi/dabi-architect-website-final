@@ -1,8 +1,14 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, type SyntheticEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import SectionDivider from '../components/SectionDivider'
 import useSectionDividers from '../hooks/useSectionDividers'
 import { PROJECTS, pictureSections } from '../data/projects'
+
+/** Marks upright and very wide pictures, which the styles lay out differently */
+const markShape = ({ currentTarget: img }: SyntheticEvent<HTMLImageElement>) => {
+  img.toggleAttribute('data-portrait', img.naturalHeight > img.naturalWidth)
+  img.toggleAttribute('data-wide', img.naturalWidth >= 2 * img.naturalHeight)
+}
 
 export default function ProjectPictures() {
   const [searchParams] = useSearchParams()
@@ -144,7 +150,9 @@ export default function ProjectPictures() {
             <div className="pp-plans">
               {sec.images.map((img, i) => (
                 <figure key={i} className="pp-plan">
-                  <img src={img.src} alt={img.caption || project.title} loading="lazy" />
+                  <a href={img.src} target="_blank" rel="noreferrer" title="Open full size">
+                    <img src={img.src} alt={img.caption || project.title} loading="lazy" onLoad={markShape} />
+                  </a>
                   {img.caption && <figcaption>{img.caption}</figcaption>}
                 </figure>
               ))}
@@ -153,7 +161,7 @@ export default function ProjectPictures() {
             <div className="pp-stack">
               {sec.images.map((img, i) => (
                 <div key={i} className="pp-stack__card" style={{ zIndex: i + 1 }}>
-                  <img src={img.src} alt={img.caption || project.title} loading="lazy" />
+                  <img src={img.src} alt={img.caption || project.title} loading="lazy" onLoad={markShape} />
                   {img.caption && <div className="pp-stack__card__caption">{img.caption}</div>}
                 </div>
               ))}

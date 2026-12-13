@@ -1,4 +1,8 @@
+import { prefersReducedMotion } from '../lib/motion'
+
 export default function Footer() {
+  const backToTop = () => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' })
+
   return (
     <footer className="footer">
       <div className="container">
@@ -31,6 +35,10 @@ export default function Footer() {
             <p><span>Instagram</span></p>
             <p><span>LinkedIn</span></p>
           </div>
+        </div>
+
+        <div className="footer__bottom">
+          <button type="button" className="footer__back" onClick={backToTop}>Back to top</button>
         </div>
       </div>
     </footer>

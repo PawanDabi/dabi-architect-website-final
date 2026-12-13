@@ -10,13 +10,12 @@ import type { ProjectFilter } from '../types/project'
 
 
 const PER_PAGE = 4
-const FILTERS: ProjectFilter[] = ['all', 'residential', 'commercial', 'restoration']
+const FILTERS: ProjectFilter[] = ['all', 'residential', 'commercial', 'restoration', 'interior']
 
 const STATS = [
-  { target: 120, suffix: '+', label: 'Projects Delivered' },
-  { target: 15, suffix: '+', label: 'Years of Practice' },
-  { target: 6, suffix: '', label: 'Countries' },
-  { target: 14, suffix: '', label: 'Awards & Shortlists' },
+  { target: 50, suffix: '+', label: 'Projects Delivered' },
+  { target: 6, suffix: '+', label: 'Years of Experience' },
+  { target: 3, suffix: '+', label: 'Countries' },
 ]
 
 const PROCESS_STEPS = [
@@ -200,7 +199,7 @@ export default function Projects() {
                   }}
                 >
                   <Link to={`/project?id=${project.id}`}>
-                    <div style={{ borderRadius: '50% 50% 0 0', overflow: 'hidden', aspectRatio: '4/5', marginBottom: '16px', background: '#141414' }}>
+                    <div style={{ borderRadius: '9999px 9999px 0 0', overflow: 'hidden', aspectRatio: '4/5', marginBottom: '16px', background: '#141414' }}>
                       <img src={project.image} alt={project.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -215,6 +214,8 @@ export default function Projects() {
               )
             })}
           </div>
+
+          {filtered.length === 0 && <p className="home-projects__empty">No {activeFilter} projects yet.</p>}
 
           {totalPages > 1 && (
             <div className="home-projects__pagination">

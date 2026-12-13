@@ -6,9 +6,9 @@ One folder per project. The site reads these folders by itself: no code changes.
 src/projects/
   my-new-project/            folder name = the web address (/project?id=my-new-project)
     project.json             the details (copy it from _template)
-    cover.webp               card on Home and Projects, first slide on the project page
+    cover.webp               card on Home and Projects, first of the rotating pictures
     hero.webp                large image at the top of the project page
-    gallery/                 "Project Gallery" on the project page
+    gallery/                 pictures that rotate beside "What We Did"
     exterior/  interior/     tabs on the Project Pictures page
     plans/     renders/
     site/      construction/
@@ -26,12 +26,12 @@ src/projects/
 
 | Field | Notes |
 |---|---|
-| `category` | `residential`, `commercial` or `restoration` |
-| `order` | lower numbers are listed first. The first project has 10, the next 20, and so on |
+| `category` | `residential`, `commercial`, `restoration` or `interior` |
+| `order` | lower numbers are listed first. Leave gaps (10, 20, 30) so new ones fit between |
 | `title` | required |
 | `description`, `whatWeDid` | required, a paragraph each |
 | `location`, `year`, `client`, `area`, `status`, `services` | plain text; left off the page when blank |
-| `materials` | a list; the first three also show as "Key Features" |
+| `materials` | a list, shown by the "Materials Used" button; the first three also show as "Key Features" |
 | `technicalSpecs` | name and value pairs, e.g. `Structure`, `Glazing`, `Completion`, `Sustainability` |
 | `approach`, `plotSize`, `floors`, `budgetRange`, `teamSize` | optional; shown only if filled in |
 
@@ -43,8 +43,3 @@ src/projects/
 - The number at the start sets the order, the rest is the caption:
   `01-front-elevation.webp` shows as "Front Elevation".
 - To keep a caption exactly as written, use spaces: `02-Interior Fit-Out.webp`.
-
-## _sample
-
-Stand-in photos shared by the demo projects (`"samplePhotos": true`). Do not set that
-on a real project. When the demo projects are gone, delete `_sample` too.

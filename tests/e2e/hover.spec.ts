@@ -8,9 +8,7 @@ const SCREENS = [
   '/about',
   '/projects',
   '/project?id=commercial-office',
-  '/project?id=glass-pavilion',
   '/project-pictures?id=commercial-office',
-  '/project-pictures?id=glass-pavilion',
   '/contact',
 ]
 
@@ -36,10 +34,7 @@ for (const path of SCREENS) {
 const grey = (image: Locator) =>
   image.evaluate((el) => Number(getComputedStyle(el).filter.match(/grayscale\(([\d.]+)/)?.[1]))
 
-for (const [name, path, card] of [
-  ['gallery', '/project?id=commercial-office', '.gallery-stack-card'],
-  ['pictures page', '/project-pictures?id=commercial-office', '.pp-stack__card'],
-]) {
+for (const [name, path, card] of [['pictures page', '/project-pictures?id=commercial-office', '.pp-stack__card']]) {
   test(`${name}: colour comes in gradually on hover`, async ({ page }) => {
     await page.goto(path)
     await expect(page.locator('.preloader')).toBeHidden({ timeout: 15_000 })

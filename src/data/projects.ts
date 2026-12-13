@@ -17,14 +17,11 @@ const PHOTOS = import.meta.glob<string>('../projects/**/*.{webp,jpg,jpeg,png,avi
 const PICTURE_SECTIONS = [
   { id: 'exterior', label: 'Exterior' },
   { id: 'interior', label: 'Interior' },
-  { id: 'plans', label: '2D Plans' },
   { id: 'renders', label: '3D Renders' },
+  { id: 'plans', label: '2D Plans' },
   { id: 'site', label: 'Site & Landscape' },
   { id: 'construction', label: 'Construction' },
 ]
-
-/** Stand-in photos, for projects marked "samplePhotos" that lack their own */
-const SAMPLE = '_sample'
 
 /** The photos directly inside one folder, in file-name order */
 function photosIn(folder: string) {
@@ -56,9 +53,8 @@ function galleryOf(id: string, info: ProjectInfo) {
   const own = photosIn(`${id}/gallery`)
   if (!info.gallery) return own.map(toImage)
 
-  const available = info.samplePhotos ? [...own, ...photosIn(`${SAMPLE}/gallery`)] : own
   return info.gallery.flatMap(({ photo, caption }) => {
-    const found = available.find((p) => p.file === photo)
+    const found = own.find((p) => p.file === photo)
     return found ? [{ src: found.url, caption: caption ?? captionFrom(photo) }] : []
   })
 }
@@ -115,12 +111,10 @@ export const PROJECT_CARDS: ProjectSummary[] = PROJECTS.map((p) => ({
 
 /** The Project Pictures tabs for one project; a tab with no photos is left out */
 export function pictureSections(id: string) {
-  const useSamples = INFO[`../projects/${id}/project.json`]?.samplePhotos
-  return PICTURE_SECTIONS.map((section) => {
-    let photos = photosIn(`${id}/${section.id}`)
-    // a project's own plans are drawings, which must not be cropped like photos
-    const drawings = section.id === 'plans' && photos.length > 0
-    if (!photos.length && useSamples) photos = photosIn(`${SAMPLE}/${section.id}`)
-    return { ...section, drawings, images: photos.map(toImage) }
-  }).filter((section) => section.images.length)
+  return PICTURE_SECTIONS.map((section) => ({
+    ...section,
+    // plans are drawings, which must not be cropped like photos
+    drawings: section.id === 'plans',
+    images: photosIn(`${id}/${section.id}`).map(toImage),
+  })).filter((section) => section.images.length)
 }

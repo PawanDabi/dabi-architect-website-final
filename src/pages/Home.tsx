@@ -12,7 +12,7 @@ import type { ProjectFilter } from '../types/project'
 
 
 const PER_PAGE = 4
-const FILTERS: ProjectFilter[] = ['all', 'residential', 'commercial', 'restoration']
+const FILTERS: ProjectFilter[] = ['all', 'residential', 'commercial', 'restoration', 'interior']
 
 export default function Home() {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>('all')
@@ -234,7 +234,7 @@ export default function Home() {
                   }}
                 >
                   <Link to={`/project?id=${project.id}`}>
-                    <div style={{ borderRadius: '50% 50% 0 0', overflow: 'hidden', aspectRatio: '4/5', marginBottom: '16px', background: '#141414' }}>
+                    <div style={{ borderRadius: '9999px 9999px 0 0', overflow: 'hidden', aspectRatio: '4/5', marginBottom: '16px', background: '#141414' }}>
                       <img
                         src={project.image}
                         alt={project.title}
@@ -263,6 +263,8 @@ export default function Home() {
               )
             })}
           </div>
+
+          {filtered.length === 0 && <p className="home-projects__empty">No {activeFilter} projects yet.</p>}
 
           {/* Pagination */}
           {totalPages > 1 && (

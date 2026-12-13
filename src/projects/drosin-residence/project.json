@@ -1,0 +1,22 @@
+{
+  "order": 10,
+  "title": "Drosin Residence",
+  "category": "interior",
+  "location": "",
+  "year": "",
+  "client": "",
+  "area": "",
+  "status": "",
+  "services": "Interior Design",
+  "description": "An apartment interior built around warm timber, with wood-panelled rooms, herringbone floors, arched openings and wide windows to the city.",
+  "whatWeDid": "We planned and detailed the living room, kitchen and dining area, den, master bedroom, master bath and walk-in closets. The design includes a long fitted bookshelf wall, a wood-panelled den with a Murphy bed and a master bath finished in microcement.",
+  "materials": [
+    "Wood wall panelling",
+    "Wood-textured ceiling",
+    "Herringbone wood flooring",
+    "Microcement wall finish",
+    "Rattan panels",
+    "Veined stone backsplash"
+  ],
+  "technicalSpecs": {}
+}

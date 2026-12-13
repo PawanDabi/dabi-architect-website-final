@@ -6,8 +6,8 @@ const SCREENS = [
   { name: 'services', path: '/services' },
   { name: 'about', path: '/about' },
   { name: 'projects', path: '/projects' },
-  { name: 'project-detail', path: '/project?id=glass-pavilion' },
-  { name: 'project-pictures', path: '/project-pictures?id=glass-pavilion' },
+  { name: 'project-detail', path: '/project?id=commercial-office' },
+  { name: 'project-pictures', path: '/project-pictures?id=commercial-office' },
   { name: 'contact', path: '/contact' },
 ]
 
@@ -46,20 +46,24 @@ test('contact: enquiry form and thank-you message', async ({ page }, info) => {
   await expectVoncaEverywhere(page)
 })
 
-test('project detail: details pop-up and flipped cards', async ({ page }, info) => {
-  await openScreen(page, '/project?id=glass-pavilion')
+test('project detail: details and materials pop-ups', async ({ page }, info) => {
+  await openScreen(page, '/project?id=commercial-office')
   await page.getByRole('button', { name: /Project Details/ }).click()
   await page.waitForTimeout(900)
   await shot(page, info, 'project-popup', false)
   await expectVoncaEverywhere(page)
   await page.keyboard.press('Escape')
 
-  await page.getByRole('button', { name: /View Materials/ }).click()
-  await page.getByRole('button', { name: /View Specs/ }).click()
-  await page.locator('.project-flipcards').scrollIntoViewIfNeeded()
+  await page.getByRole('button', { name: /Materials Used/ }).click()
+  await expect(page.locator('.modal__title')).toHaveText('Materials Used')
+  await expect(page.locator('.modal__spec-box').first()).toBeVisible()
   await page.waitForTimeout(900)
-  await shot(page, info, 'project-cards', false)
+  await shot(page, info, 'project-materials', false)
   await expectVoncaEverywhere(page)
+  await page.getByRole('button', { name: 'close' }).click()
+  await expect(page.locator('.modal-overlay')).not.toHaveClass(/open/)
+
+  await expect(page.getByText('Project Gallery')).toHaveCount(0)
 })
 
 test('phone menu', async ({ page }, info) => {

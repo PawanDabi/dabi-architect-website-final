@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import SectionDivider from '../components/SectionDivider'
 import { PROJECTS, pictureSections } from '../data/projects'
@@ -13,7 +13,9 @@ export default function ProjectDetail() {
 
   const [currentSlide, setCurrentSlide] = useState(0)
   const [modalOpen, setModalOpen] = useState(false)
-  const [matFlipped, setMatFlipped] = useState(false)
+  // kept after closing, so the content does not change while it fades out
+  const [modalView, setModalView] = useState<'details' | 'materials'>('details')
+  const modalRef = useRef<HTMLDivElement>(null)
   const [specFlipped, setSpecFlipped] = useState(false)
 
   // Section dividers — re-run when the project changes
@@ -77,40 +79,6 @@ export default function ProjectDetail() {
     return () => clearInterval(interval)
   }, [project])
 
-  // Gallery stacking shrink effect
-  useEffect(() => {
-    if (!project) return
-    const stackCards = document.querySelectorAll<HTMLElement>('.gallery-stack-card')
-    if (stackCards.length <= 1) return
-
-    let ticking = false
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          stackCards.forEach((card, i) => {
-            if (i === stackCards.length - 1) return
-            const nextCard = stackCards[i + 1]
-            const nextRect = nextCard.getBoundingClientRect()
-            let overlap = 0
-            if (nextRect.top < window.innerHeight && nextRect.top > 0) {
-              overlap = 1 - (nextRect.top / window.innerHeight)
-            } else if (nextRect.top <= 0) {
-              overlap = 1
-            }
-            const scale = 1 - (overlap * 0.12)
-            const radius = overlap * 20
-            card.style.transform = `scale(${scale})`
-            card.style.borderRadius = `${radius}px`
-          })
-          ticking = false
-        })
-        ticking = true
-      }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [project])
-
   // Hero reveal
   useEffect(() => {
     if (!project) return
@@ -134,8 +102,10 @@ export default function ProjectDetail() {
     return () => document.removeEventListener('keydown', onKey)
   }, [closeModal])
 
-  const openModal = useCallback(() => {
+  const openModal = useCallback((view: 'details' | 'materials') => {
+    setModalView(view)
     setModalOpen(true)
+    modalRef.current?.scrollTo(0, 0)
     document.body.style.overflow = 'hidden'
   }, [])
 
@@ -192,7 +162,7 @@ export default function ProjectDetail() {
             <p className="proj-detail-intro__body reveal">{project.whatWeDid}</p>
             {project.approach && <p className="proj-detail-intro__body reveal">{project.approach}</p>}
             <div className="proj-detail-intro__buttons reveal">
-              <button className="proj-detail-btn" onClick={openModal}>
+              <button className="proj-detail-btn" onClick={() => openModal('details')}>
                 <span className="material-symbols-outlined">info</span>
                 Project Details
               </button>
@@ -201,6 +171,12 @@ export default function ProjectDetail() {
                   <span className="material-symbols-outlined">photo_library</span>
                   Project Pictures
                 </Link>
+              )}
+              {project.materials.length > 0 && (
+                <button className="proj-detail-btn" onClick={() => openModal('materials')}>
+                  <span className="material-symbols-outlined">layers</span>
+                  Materials Used
+                </button>
               )}
             </div>
           </div>
@@ -218,85 +194,39 @@ export default function ProjectDetail() {
         </div>
       </section>
 
-      {/* ─── GALLERY (stacking cards) ─── */}
-      {project.gallery.length > 0 && (
-        <section className="project-gallery-stack" style={{ position: 'relative' }}>
-          <SectionDivider />
-          <div className="project-gallery-stack__header">
-            <h2 className="project-gallery-stack__heading reveal">Project Gallery</h2>
-          </div>
-          <div className="project-gallery-stack__cards">
-            {project.gallery.map((img, i) => (
-              <div key={i} className="gallery-stack-card" style={{ zIndex: i + 1 }}>
-                <img src={img.src} alt={img.caption} loading="lazy" />
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* ─── FLIP CARDS ─── */}
-      {(project.materials.length > 0 || specs.length > 0) && (
+      {/* ─── SPECIFICATIONS CARD ─── */}
+      {specs.length > 0 && (
         <section className="project-flipcards" style={{ position: 'relative' }}>
           <SectionDivider />
           <div className="container">
             <div className="project-flipcards__grid">
-              {/* Materials */}
-              {project.materials.length > 0 && (
-                <div className={`flip-card${matFlipped ? ' flipped' : ''}`}>
-                  <div className="flip-card__inner">
-                    <div className="flip-card__front">
-                      <h3 className="flip-card__title">Materials Used</h3>
-                      <p className="flip-card__desc">Every material is chosen with intention — for its texture, its honesty, and the way it ages. We believe the palette of a building should feel as inevitable as the landscape around it.</p>
-                      <button className="flip-card__btn" onClick={() => setMatFlipped(true)}>
-                        <span className="material-symbols-outlined">flip</span>
-                        View Materials
-                      </button>
+              <div className={`flip-card${specFlipped ? ' flipped' : ''}`}>
+                <div className="flip-card__inner">
+                  <div className="flip-card__front">
+                    <h3 className="flip-card__title">Technical Specifications</h3>
+                    <p className="flip-card__desc">Behind every considered surface lies rigorous engineering. Structure, insulation, glazing, and sustainability are not afterthoughts — they are the foundation of lasting architecture.</p>
+                    <button className="flip-card__btn" onClick={() => setSpecFlipped(true)}>
+                      <span className="material-symbols-outlined">flip</span>
+                      View Specs
+                    </button>
+                  </div>
+                  <div className="flip-card__back">
+                    <p className="flip-card__back-title">Technical Specifications</p>
+                    <div className="flip-card__spec-list">
+                      {specs.map(([key, val]) => (
+                        <div key={key} className="flip-card__spec-row">
+                          <p className="flip-card__spec-label">{key}</p>
+                          <p className="flip-card__spec-value">{val}</p>
+                        </div>
+                      ))}
                     </div>
-                    <div className="flip-card__back">
-                      <p className="flip-card__back-title">Materials Used</p>
-                      <ul className="flip-card__back-list">
-                        {project.materials.map((m) => <li key={m}>{m}</li>)}
-                      </ul>
-                      <button className="flip-card__back-btn" onClick={() => setMatFlipped(false)}>
-                        <span className="material-symbols-outlined">undo</span>
-                        Flip Back
-                      </button>
-                    </div>
+                    <button className="flip-card__back-btn" onClick={() => setSpecFlipped(false)}>
+                      <span className="material-symbols-outlined">undo</span>
+                      Flip Back
+                    </button>
                   </div>
                 </div>
-              )}
-
-              {/* Specs */}
-              {specs.length > 0 && (
-                <div className={`flip-card${specFlipped ? ' flipped' : ''}`}>
-                  <div className="flip-card__inner">
-                    <div className="flip-card__front">
-                      <h3 className="flip-card__title">Technical Specifications</h3>
-                      <p className="flip-card__desc">Behind every considered surface lies rigorous engineering. Structure, insulation, glazing, and sustainability are not afterthoughts — they are the foundation of lasting architecture.</p>
-                      <button className="flip-card__btn" onClick={() => setSpecFlipped(true)}>
-                        <span className="material-symbols-outlined">flip</span>
-                        View Specs
-                      </button>
-                    </div>
-                    <div className="flip-card__back">
-                      <p className="flip-card__back-title">Technical Specifications</p>
-                      <div className="flip-card__spec-list">
-                        {specs.map(([key, val]) => (
-                          <div key={key} className="flip-card__spec-row">
-                            <p className="flip-card__spec-label">{key}</p>
-                            <p className="flip-card__spec-value">{val}</p>
-                          </div>
-                        ))}
-                      </div>
-                      <button className="flip-card__back-btn" onClick={() => setSpecFlipped(false)}>
-                        <span className="material-symbols-outlined">undo</span>
-                        Flip Back
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
+              </div>
             </div>
           </div>
         </section>
@@ -306,15 +236,19 @@ export default function ProjectDetail() {
       <section style={{ padding: 'clamp(40px,4vw,60px) 0', background: '#0a0a0a', position: 'relative' }}>
         <div className="container">
           <nav className="project-nav reveal" aria-label="Project navigation">
-            <Link to={`/project?id=${prevProject.id}`} className="project-nav__link">
-              <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M19 6H1M7 1L1 6l6 5" stroke="currentColor" strokeWidth="1" /></svg>
-              <span>{prevProject.title}</span>
-            </Link>
+            {PROJECTS.length > 1 && (
+              <Link to={`/project?id=${prevProject.id}`} className="project-nav__link">
+                <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M19 6H1M7 1L1 6l6 5" stroke="currentColor" strokeWidth="1" /></svg>
+                <span>{prevProject.title}</span>
+              </Link>
+            )}
             <Link to="/projects" style={{ fontSize: '13px', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--grey-500)' }}>All Projects</Link>
-            <Link to={`/project?id=${nextProject.id}`} className="project-nav__link">
-              <span>{nextProject.title}</span>
-              <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M1 6h18M13 1l6 5-6 5" stroke="currentColor" strokeWidth="1" /></svg>
-            </Link>
+            {PROJECTS.length > 1 && (
+              <Link to={`/project?id=${nextProject.id}`} className="project-nav__link">
+                <span>{nextProject.title}</span>
+                <svg width="20" height="12" viewBox="0 0 20 12" fill="none"><path d="M1 6h18M13 1l6 5-6 5" stroke="currentColor" strokeWidth="1" /></svg>
+              </Link>
+            )}
           </nav>
         </div>
       </section>
@@ -332,20 +266,26 @@ export default function ProjectDetail() {
         </div>
       </section>
 
-      {/* ─── DETAILS MODAL ─── */}
+      {/* ─── DETAILS / MATERIALS POP-UP ─── */}
       <div className={`modal-overlay${modalOpen ? ' open' : ''}`} onClick={(e) => e.target === e.currentTarget && closeModal()}>
-        <div className="modal">
+        <div className="modal" ref={modalRef}>
           <button className="modal__close" onClick={closeModal}>
             <span className="material-symbols-outlined" style={{ fontSize: '24px' }}>close</span>
           </button>
-          <h2 className="modal__title">{project.title}</h2>
+          <h2 className="modal__title">{modalView === 'details' ? project.title : 'Materials Used'}</h2>
           <div className="modal__specs">
-            {modalSpecs.map((s) => (
-              <div key={s.label} className="modal__spec-box">
-                <p className="modal__spec-label">{s.label}</p>
-                <p className="modal__spec-value">{s.value}</p>
-              </div>
-            ))}
+            {modalView === 'details'
+              ? modalSpecs.map((s) => (
+                  <div key={s.label} className="modal__spec-box">
+                    <p className="modal__spec-label">{s.label}</p>
+                    <p className="modal__spec-value">{s.value}</p>
+                  </div>
+                ))
+              : project.materials.map((material) => (
+                  <div key={material} className="modal__spec-box">
+                    <p className="modal__spec-label">{material}</p>
+                  </div>
+                ))}
           </div>
         </div>
       </div>
