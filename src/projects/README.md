@@ -40,8 +40,9 @@ src/projects/
 - `.webp`, `.jpg` or `.png`.
 - Renders, and the `cover`, `hero` and `gallery` pictures made from them: save as `.webp`
   (quality 82) at the original's pixel size. Never scale them down.
-- A project's own `plans/` are shown whole and in colour; other photos are cropped to
-  fill the frame and turn from black and white to colour on hover.
+- On the Project Pictures page, `plans/` are shown whole and in colour, and `renders/` are
+  shown whole. Other photos are cropped to fill the frame. All photos except plans turn
+  from black and white to colour on hover.
 - The number at the start sets the order, the rest is the caption:
   `01-front-elevation.webp` shows as "Front Elevation".
 - To keep a caption exactly as written, use spaces: `02-Interior Fit-Out.webp`.

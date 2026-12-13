@@ -3157,6 +3157,21 @@ body::after {
   .pp-tabs { justify-content: flex-start; }
 }
 
+/* renders are never trimmed: a 16:9 frame that fits the screen, the usual shape of a render.
+   Any other shape sits whole inside it, on the page colour so the card below stays hidden */
+.pp-stack--whole .pp-stack__card {
+  height: auto; aspect-ratio: 16 / 9; background: #0a0a0a;
+  width: min(100% - 2 * clamp(48px, 5vw, 96px), (100vh - 80px) * 16 / 9);
+  margin-left: auto; margin-right: auto;
+}
+.pp-stack--whole .pp-stack__card img { position: absolute; inset: 0; object-fit: contain; }
+
+/* phones don't stack the cards, so each one takes its own picture's shape */
+@media (max-width: 768px) {
+  .pp-stack--whole .pp-stack__card { width: auto; aspect-ratio: auto; margin-left: 16px; margin-right: 16px; }
+  .pp-stack--whole .pp-stack__card img { position: static; height: auto; aspect-ratio: auto 16 / 9; }
+}
+
 /* ══════════════════════════════════════════════════════════════
    CONTACT PAGE
    ══════════════════════════════════════════════════════════════ */

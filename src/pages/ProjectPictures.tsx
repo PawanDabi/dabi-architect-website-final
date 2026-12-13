@@ -158,7 +158,7 @@ export default function ProjectPictures() {
               ))}
             </div>
           ) : (
-            <div className="pp-stack">
+            <div className={`pp-stack${sec.id === 'renders' ? ' pp-stack--whole' : ''}`}>
               {sec.images.map((img, i) => (
                 <div key={i} className="pp-stack__card" style={{ zIndex: i + 1 }}>
                   <img src={img.src} alt={img.caption || project.title} loading="lazy" onLoad={markShape} />
