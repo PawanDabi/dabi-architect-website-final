@@ -234,7 +234,7 @@ export default function Home() {
                   }}
                 >
                   <Link to={`/project?id=${project.id}`}>
-                    <div style={{ borderRadius: '9999px 9999px 0 0', overflow: 'hidden', aspectRatio: '4/5', marginBottom: '16px', background: '#141414' }}>
+                    <div className="arch">
                       <img
                         src={project.image}
                         alt={project.title}

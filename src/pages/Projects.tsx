@@ -199,7 +199,7 @@ export default function Projects() {
                   }}
                 >
                   <Link to={`/project?id=${project.id}`}>
-                    <div style={{ borderRadius: '9999px 9999px 0 0', overflow: 'hidden', aspectRatio: '4/5', marginBottom: '16px', background: '#141414' }}>
+                    <div className="arch">
                       <img src={project.image} alt={project.title} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>

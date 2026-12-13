@@ -18,17 +18,6 @@ const PRINCIPLES = [
   { icon: 'hourglass_empty', title: 'Lasting Restraint', desc: 'Architecture that ages with dignity, not trend.', dir: 'right', delay: '0.5s' },
 ]
 
-const TEAM = [
-  { name: 'Dabi Architects', role: 'Principal Architect', img: 'principal-portrait.webp' },
-  { name: 'Clara Osei', role: 'Associate, Residential', img: 'clara-osei-portrait.webp' },
-  { name: 'James Whitmore', role: 'Associate, Commercial', img: 'james-whitmore-portrait.webp' },
-  { name: 'Priya Mehta', role: 'Senior Architect', img: 'priya-mehta-portrait.webp' },
-  { name: 'Tom Llewellyn', role: 'Architect', img: 'tom-llewellyn-portrait.webp' },
-  { name: 'Sophie Chen', role: 'Interior Designer', img: 'sophie-chen-portrait.webp' },
-  { name: 'Daniel Brooks', role: 'Project Manager', img: 'daniel-brooks-portrait.webp' },
-  { name: 'Emma Hartley', role: 'Studio Coordinator', img: 'emma-hartley-portrait.webp' },
-]
-
 export default function About() {
   useSectionDividers()
   useImageFade()
@@ -120,7 +109,7 @@ export default function About() {
         {[
           { title: 'About Us', desc: 'Since our founding in 2009, we have distinguished ourselves as a discerning, award-winning architecture practice known for creating spaces with everything you need and nothing more — clarity, restraint, and conviction in every detail.' },
           { title: 'Our Philosophy', desc: 'We believe our surroundings deeply impact well-being and aim to redefine \u201chome\u201d through introspection. We encourage conscious choices, ensuring every element reflects your values. Architecture built on positive principles and good values.' },
-          { title: 'Our Style', desc: 'The ethos of our style is rooted in bringing to the forefront the extraordinary beauty of the built environment \u2014 introducing neutral palettes, natural materials, and honest craftsmanship that ground and inspire us as individuals.' },
+          { title: 'Our Renders', desc: 'Our renders show how a space will look and feel before anything is built. We use them to study light, materials and proportion, to compare options early, and to help you make decisions with confidence.' },
         ].map((card, cardIdx) => (
           <div key={card.title} className="abt-stack__card">
             <div className="abt-stack__inner">
@@ -149,7 +138,7 @@ export default function About() {
         <SectionDivider />
         <div className="abt-principles__header">
           <span className="abt-principles__label anim-up">What Guides Us</span>
-          <h2 className="abt-principles__heading anim-up stagger-1">Core Values and Design Principles</h2>
+          <h2 className="abt-principles__heading anim-up stagger-1">Core Principles</h2>
         </div>
         <div className="abt-principles__track">
           {PRINCIPLES.map((p) => (
@@ -168,7 +157,7 @@ export default function About() {
       <section className="abt-founders" style={{ position: 'relative' }}>
         <SectionDivider />
         <div className="abt-founders__inner">
-          <div className="abt-founders__img anim-left">
+          <div className="arch abt-founders__img anim-left">
             <img src="/images/about/principal-founder.webp" alt="Dabi Architects — Founder" loading="lazy" />
           </div>
           <div className="abt-founders__textbox">
@@ -189,25 +178,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* ─── THE TEAM ─── */}
-      <section className="abt-team" style={{ position: 'relative' }}>
-        <SectionDivider />
-        <div className="abt-team__header">
-          <span className="abt-team__label anim-up">The People Behind the Work</span>
-          <h2 className="abt-team__heading anim-up stagger-1">Our Team</h2>
-        </div>
-        <div className="abt-team__grid">
-          {TEAM.map((member, i) => (
-            <div key={member.name} className={`abt-member anim-up stagger-${i + 1}`}>
-              <div className="abt-member__photo">
-                <img src={`/images/about/${member.img}`} alt={member.name} loading="lazy" />
-              </div>
-              <p className="abt-member__name">{member.name}</p>
-              <p className="abt-member__role">{member.role}</p>
-            </div>
-          ))}
-        </div>
-      </section>
     </>
   )
 }

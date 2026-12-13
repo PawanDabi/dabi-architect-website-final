@@ -76,7 +76,7 @@ export default function Navbar() {
         </button>
         <ul className="nav__links" id="navLinks">
           <li><Link to="/services" className={`nav__link${isActive('/services') ? ' nav__link--active' : ''}`}>Services</Link></li>
-          <li><Link to="/about" className={`nav__link${isActive('/about') ? ' nav__link--active' : ''}`}>About</Link></li>
+          <li><Link to="/about" className={`nav__link${isActive('/about') ? ' nav__link--active' : ''}`}>About Us</Link></li>
           <li><Link to="/projects" className={`nav__link${isActive('/projects') ? ' nav__link--active' : ''}`}>Projects</Link></li>
           <li><Link to="/contact" className="nav__link nav__link--cta">Let's Chat</Link></li>
         </ul>
@@ -85,7 +85,7 @@ export default function Navbar() {
       <div className={`nav__overlay${menuOpen ? ' open' : ''}`} id="navOverlay">
         <ul className="nav__overlay-links">
           <li><Link to="/services" className="overlay-link" data-num="01">Services</Link></li>
-          <li><Link to="/about" className="overlay-link" data-num="02">About</Link></li>
+          <li><Link to="/about" className="overlay-link" data-num="02">About Us</Link></li>
           <li><Link to="/projects" className="overlay-link" data-num="03">Projects</Link></li>
           <li><Link to="/contact" className="overlay-link" data-num="04">Let's Chat</Link></li>
         </ul>
